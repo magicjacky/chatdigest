@@ -1,0 +1,17 @@
+{
+  "display_name": "微信群聊万条整理与核验",
+  "display_name_en": "ChatDigest — WeChat Group Analysis & Evidence Workbench",
+  "version": "2.0.0",
+  "description_zh": "零外部依赖解析微信合并转发/多层合并大卡片（最多 3 万条），自动降噪去重、内置防串人防编造核验门禁，一键导出含 Three.js 3D 星系引力场、动态 SVG 提纯棱镜与点编号查原话的单文件离线审阅台",
+  "description_en": "Zero-dependency WeChat forwarded ZIP & nested Super-Card parser (up to 30k messages) with noise folding, anti-hallucination citation gate, and single-file offline HTML workbench featuring Three.js 3D galaxy & animated SVG telemetry",
+  "examples_zh": [
+    "用微信群聊万条整理与核验技能，帮我整理这份训练营群聊记录，提炼干货、答疑和所有文档链接",
+    "用微信群聊万条整理与核验技能，结合这份合同帮我核对客户群记录，拆出合同内应做、口头超纲和隐性风控",
+    "用微信群聊万条整理与核验技能，把这几天的家长群消息整理成手机离线可打勾的作业清单和物品提醒"
+  ],
+  "examples_en": [
+    "Use ChatDigest to turn this forwarded WeChat super-card ZIP into a verifiable offline HTML report",
+    "Use ChatDigest with this contract to audit in-scope vs out-of-scope requests and track commitments",
+    "Use ChatDigest to turn this week's school group messages into an offline interactive homework checklist"
+  ]
+}

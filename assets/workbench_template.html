@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>__PAGE_TITLE__</title>
+<style>
+  :root {
+    --bg: #060b16;
+    --bg-mesh-1: rgba(16, 185, 129, 0.14);
+    --bg-mesh-2: rgba(56, 189, 248, 0.13);
+    --bg-mesh-3: rgba(99, 102, 241, 0.11);
+    --surface: rgba(13, 21, 38, 0.86);
+    --surface-solid: #0d1526;
+    --surface-soft: rgba(22, 34, 59, 0.72);
+    --surface-elev: rgba(30, 45, 76, 0.65);
+    --ink: #f8fafc;
+    --ink-2: #cbd5e1;
+    --ink-3: #94a3b8;
+    --line: rgba(148, 163, 184, 0.18);
+    --line-strong: rgba(56, 189, 248, 0.36);
+    --accent: #10b981;
+    --accent-glow: rgba(16, 185, 129, 0.28);
+    --accent-soft: rgba(16, 185, 129, 0.16);
+    --accent-2: #38bdf8;
+    --accent-2-soft: rgba(56, 189, 248, 0.16);
+    --accent-3: #f59e0b;
+    --accent-3-soft: rgba(245, 158, 11, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(239, 68, 68, 0.16);
+    --ok: #34d399;
+    --ok-soft: rgba(16, 185, 129, 0.18);
+    --stage-bg: radial-gradient(circle at 22% 20%, rgba(16, 185, 129, 0.2), transparent 48%),
+                radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.2), transparent 50%),
+                linear-gradient(160deg, #040812 0%, #091224 55%, #060d1b 100%);
+    --radius: 16px;
+    --shadow: 0 12px 34px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  /* Light editorial theme (default for client & parent, 1-click toggleable for camp) */
+  body[data-theme="light"] {
+    --bg: #f4f7fb;
+    --bg-mesh-1: rgba(16, 185, 129, 0.07);
+    --bg-mesh-2: rgba(37, 99, 235, 0.07);
+    --bg-mesh-3: rgba(245, 158, 11, 0.05);
+    --surface: #ffffff;
+    --surface-solid: #ffffff;
+    --surface-soft: #f1f5f9;
+    --surface-elev: #e2e8f0;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --ink-3: #64748b;
+    --line: #dbe4f0;
+    --line-strong: rgba(15, 118, 110, 0.35);
+    --accent: #0f766e;
+    --accent-glow: rgba(15, 118, 110, 0.16);
+    --accent-soft: #e6f6f3;
+    --accent-2: #2563eb;
+    --accent-2-soft: #eff6ff;
+    --accent-3: #d97706;
+    --accent-3-soft: #fef3c7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --ok: #15803d;
+    --ok-soft: #dcfce7;
+    --shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+  }
+
+  body[data-mode="client"][data-theme="light"] {
+    --bg: #f0f5fc;
+    --accent: #1d4ed8;
+    --accent-glow: rgba(29, 78, 216, 0.18);
+    --accent-soft: #dbeafe;
+    --accent-2: #0284c7;
+    --accent-2-soft: #e0f2fe;
+    --accent-3: #b45309;
+    --accent-3-soft: #fef3c7;
+    --line-strong: rgba(29, 78, 216, 0.32);
+    --stage-bg: radial-gradient(circle at 20% 25%, rgba(59, 130, 246, 0.26), transparent 50%),
+                radial-gradient(circle at 82% 28%, rgba(14, 165, 233, 0.22), transparent 48%),
+                linear-gradient(155deg, #071126 0%, #0d1f42 58%, #08152e 100%);
+  }
+
+  body[data-mode="client"][data-theme="cosmos"] {
+    --accent: #3b82f6;
+    --accent-glow: rgba(59, 130, 246, 0.28);
+    --accent-soft: rgba(59, 130, 246, 0.18);
+    --accent-2: #38bdf8;
+    --accent-2-soft: rgba(56, 189, 248, 0.16);
+  }
+
+  body[data-mode="parent"][data-theme="light"] {
+    --bg: #fffaf3;
+    --accent: #ea580c;
+    --accent-glow: rgba(234, 88, 12, 0.16);
+    --accent-soft: #ffedd5;
+    --accent-2: #0f766e;
+    --accent-2-soft: #e6f4f1;
+    --accent-3: #d97706;
+    --accent-3-soft: #fef3c7;
+    --line: #f3e4d2;
+    --line-strong: rgba(234, 88, 12, 0.3);
+    --stage-bg: radial-gradient(circle at 22% 22%, rgba(249, 115, 22, 0.28), transparent 50%),
+                radial-gradient(circle at 80% 30%, rgba(20, 184, 166, 0.22), transparent 50%),
+                linear-gradient(155deg, #1b0f0a 0%, #2c160c 58%, #18100d 100%);
+  }
+
+  body[data-mode="parent"][data-theme="cosmos"] {
+    --accent: #fb923c;
+    --accent-glow: rgba(251, 146, 60, 0.28);
+    --accent-soft: rgba(251, 146, 60, 0.18);
+    --accent-2: #2dd4bf;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(at 8% 6%, var(--bg-mesh-1) 0px, transparent 46%),
+      radial-gradient(at 92% 10%, var(--bg-mesh-2) 0px, transparent 46%),
+      radial-gradient(at 50% 90%, var(--bg-mesh-3) 0px, transparent 52%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.64;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; cursor: pointer; }
+
+  .shell { max-width: 1160px; margin: 0 auto; padding: 22px 18px 84px; }
+
+  /* Hero Command Deck */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 22px 26px 20px;
+    box-shadow: var(--shadow);
+  }
+  .hero::before {
+    content: "";
+    position: absolute; top: -90px; right: -70px; width: 280px; height: 280px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-top { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; padding: 3px 11px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(16, 185, 129, 0.24);
+  }
+  .pill.verified { background: var(--ok-soft); color: var(--ok); }
+  .pill.neutral { background: var(--surface-soft); color: var(--ink-2); border-color: var(--line); }
+  .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+  .hero h1 { margin: 0 0 8px; font-size: 25px; font-weight: 800; line-height: 1.3; letter-spacing: -0.015em; color: var(--ink); }
+  .hero-meta { font-size: 12.5px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-summary {
+    position: relative; margin: 14px 0 0; padding: 12px 15px;
+    background: var(--surface-soft); border-radius: 11px; font-size: 14px; color: var(--ink-2);
+    border: 1px solid var(--line); border-left: 3.5px solid var(--accent);
+  }
+  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink);
+    padding: 7px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #ffffff; border-color: transparent; box-shadow: 0 4px 14px var(--accent-glow); }
+  .btn.primary:hover { opacity: 0.93; color: #ffffff; }
+
+  /* KPI Grid with Animated SVG Radial Rings */
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .kpi {
+    position: relative; overflow: hidden;
+    background: var(--surface); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 13px;
+    padding: 13px 14px; box-shadow: var(--shadow);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .kpi-val { font-size: 21px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.18; }
+  .kpi-val.accent { color: var(--accent); }
+  .kpi-lbl { font-size: 12px; color: var(--ink-3); margin-top: 4px; font-weight: 500; }
+  .kpi-ring { width: 38px; height: 38px; flex-shrink: 0; transform: rotate(-90deg); }
+  .kpi-ring circle.track { fill: none; stroke: var(--line); stroke-width: 3.4; }
+  .kpi-ring circle.prog {
+    fill: none; stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round;
+    stroke-dasharray: 94.2; stroke-dashoffset: var(--ring-offset, 20);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .kpi-ring circle.prog { transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+  }
+
+  /* Animated SVG Signal Prism Sankey Banner */
+  .prism-sankey-card {
+    margin-top: 14px; background: var(--surface); backdrop-filter: blur(16px);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 18px 12px; box-shadow: var(--shadow);
+  }
+  .sankey-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .sankey-title { font-size: 13.5px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .noise-badge { background: var(--accent-3-soft); color: var(--accent-3); font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(245, 158, 11, 0.28); }
+  .noise-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .noise-tag { font-size: 11.5px; color: var(--ink-2); background: var(--surface-soft); border: 1px solid var(--line); padding: 2px 9px; border-radius: 7px; }
+  .sankey-svg { display: block; width: 100%; height: auto; max-height: 158px; overflow: visible; }
+  @keyframes svgDashFlow {
+    to { stroke-dashoffset: -56; }
+  }
+  body:not([data-motion="paused"]) .flow-dash {
+    stroke-dasharray: 10 18;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: svgDashFlow 2.2s linear infinite;
+    }
+  }
+
+  /* Checkpoint Continuation Anchor */
+  .checkpoint {
+    margin-top: 12px; background: var(--surface); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-left: 4px solid var(--accent-2);
+    border-radius: 13px; padding: 12px 16px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 12px; box-shadow: var(--shadow);
+  }
+  .cp-left { flex: 1; min-width: 240px; }
+  .cp-title { font-size: 11.5px; font-weight: 800; color: var(--accent-2); letter-spacing: 0.04em; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+  .cp-text { font-size: 13.5px; color: var(--ink); word-break: break-word; }
+  .cp-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+  /* Three.js 3D Interactive Holographic Galaxy Stage */
+  .stage-3d-wrap {
+    position: relative; margin-top: 16px; border-radius: 18px; overflow: hidden;
+    background: var(--stage-bg);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 18px 44px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    height: 410px;
+    transition: height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .stage-3d-wrap.expanded { height: 590px; }
+  .stage-3d-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  .stage-3d-canvas:active { cursor: grabbing; }
+  .stage-hud-top {
+    position: absolute; top: 14px; left: 16px; right: 16px; z-index: 5;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    pointer-events: none;
+  }
+  .stage-hud-title {
+    pointer-events: auto;
+    background: rgba(7, 12, 26, 0.74); backdrop-filter: blur(10px);
+    border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 11px;
+    padding: 7px 13px; color: #f8fafc;
+  }
+  .stage-hud-title .kicker { font-size: 10.5px; font-weight: 800; color: #38bdf8; letter-spacing: 0.08em; text-transform: uppercase; }
+  .stage-hud-title .main { font-size: 14px; font-weight: 800; color: #ffffff; margin-top: 1px; }
+  .stage-hud-controls {
+    pointer-events: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    background: rgba(7, 12, 26, 0.74); backdrop-filter: blur(10px);
+    border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 999px; padding: 4px 6px;
+  }
+  .hud-btn {
+    border: 0; background: transparent; color: #cbd5e1;
+    font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+  .hud-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.09); }
+  .hud-btn.active { background: linear-gradient(135deg, #10b981, #0284c7); color: #ffffff; box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35); }
+  .hud-btn.denoise-on { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff; }
+  .stage-hud-bottom {
+    position: absolute; bottom: 12px; left: 16px; right: 16px; z-index: 5;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    pointer-events: none;
+  }
+  .stage-legend {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    background: rgba(7, 12, 26, 0.72); backdrop-filter: blur(8px);
+    border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 999px;
+    padding: 5px 13px; font-size: 11.5px; color: #cbd5e1;
+  }
+  .lg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .stage-tip {
+    position: absolute; z-index: 8; pointer-events: none;
+    background: rgba(8, 14, 28, 0.92); backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 11px;
+    padding: 9px 12px; color: #f8fafc; font-size: 12.5px; max-width: 310px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    opacity: 0; transform: translateY(4px); transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  .stage-tip.show { opacity: 1; transform: translateY(0); }
+
+  /* 3D Stage Live Verbatim Quote Ticker */
+  .stage-ticker {
+    position: absolute; bottom: 46px; left: 16px; right: 16px; z-index: 6;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(6, 12, 26, 0.82); backdrop-filter: blur(12px);
+    border: 1px solid rgba(52, 211, 153, 0.34); border-radius: 11px;
+    padding: 6px 12px; color: #f1f5f9; font-size: 12.5px;
+    box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
+  }
+  .ticker-badge {
+    display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+    font-size: 11px; font-weight: 800; color: #34d399;
+    background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.32);
+    padding: 2px 9px; border-radius: 999px;
+  }
+  .ticker-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399;
+  }
+  .ticker-quote-btn {
+    flex: 1; min-width: 0; border: 0; background: transparent; color: #f8fafc;
+    text-align: left; font-size: 12.5px; padding: 2px 4px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ticker-quote-btn:hover { color: #38bdf8; }
+  .ticker-quote-btn .tk-id { font-family: var(--font-mono); font-weight: 800; color: #fbbf24; margin-right: 6px; }
+  .ticker-quote-btn .tk-spk { font-weight: 800; color: #38bdf8; margin-right: 4px; }
+  .ticker-nav { display: inline-flex; gap: 4px; flex-shrink: 0; align-items: center; }
+  .ticker-step {
+    border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.7); color: #cbd5e1;
+    border-radius: 6px; padding: 2px 7px; font-size: 11px; font-weight: 700;
+  }
+  .ticker-step:hover { color: #ffffff; border-color: #38bdf8; }
+
+  /* Macro Content Panorama + WeChat Verbatim Chat Theater */
+  .story-spectrum-wrap { margin-bottom: 14px; }
+  .story-spectrum-hd {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; font-size: 12px; color: var(--ink-3); margin-bottom: 7px;
+  }
+  .story-spectrum-bar {
+    display: flex; height: 11px; border-radius: 999px; overflow: hidden; gap: 3px;
+    background: var(--surface-soft); padding: 1px; border: 1px solid var(--line);
+  }
+  .spec-seg { height: 100%; border-radius: 999px; transition: opacity 0.2s ease; }
+  .spec-seg[data-accent="emerald"] { background: linear-gradient(90deg, #10b981, #34d399); }
+  .spec-seg[data-accent="cyan"] { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+  .spec-seg[data-accent="amber"] { background: linear-gradient(90deg, #d97706, #fbbf24); }
+  .spec-seg[data-accent="violet"] { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+  .spec-seg[data-accent="rose"] { background: linear-gradient(90deg, #e11d48, #fb7185); }
+
+  .story-tablist {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    margin-bottom: 16px;
+  }
+  body[data-mode="client"] .story-tablist,
+  body[data-mode="parent"] .story-tablist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .story-tab {
+    position: relative; text-align: left;
+    background: var(--surface-soft); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 13px;
+    padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 6px;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+  .story-tab:hover { border-color: var(--accent-2); }
+  .story-tab[aria-selected="true"] {
+    background: color-mix(in srgb, var(--accent-soft) 52%, var(--surface-soft));
+    border-color: var(--accent);
+  }
+  .story-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 12px 0 12px;
+    border-block-end: 3px solid var(--accent);
+    border-radius: 3px 3px 0 0;
+  }
+  .story-tab-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+  .story-kicker {
+    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .story-tab[data-accent="cyan"] .story-kicker { background: var(--accent-2-soft); color: var(--accent-2); }
+  .story-tab[data-accent="amber"] .story-kicker { background: var(--accent-3-soft); color: var(--accent-3); }
+  .story-tab[data-accent="violet"] .story-kicker { background: rgba(139, 92, 246, 0.16); color: #a78bfa; }
+  body[data-theme="light"] .story-tab[data-accent="violet"] .story-kicker { color: #6d28d9; }
+  .story-tab[data-accent="rose"] .story-kicker { background: var(--danger-soft); color: var(--danger); }
+  .story-span { font-size: 11.5px; color: var(--ink-3); font-family: var(--font-mono); }
+  .story-title { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .story-desc { font-size: 12.8px; color: var(--ink-2); line-height: 1.55; }
+  .story-cue { font-size: 11.5px; font-weight: 700; color: var(--accent-2); margin-top: auto; padding-top: 2px; }
+
+  /* Authentic WeChat Group Conversation Window */
+  .wx-window {
+    border: 1px solid var(--line-strong);
+    border-radius: 15px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--surface-solid) 92%, #020617);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  body[data-theme="light"] .wx-window {
+    background: #f3f4f6;
+  }
+  .wx-win-hd {
+    padding: 11px 16px;
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .wx-win-title {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    font-size: 13.5px; font-weight: 800; color: var(--ink);
+  }
+  .wx-green-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+  }
+  .wx-panels-host { display: grid; }
+  /* Note per modern-web-guidance search-hidden-content & tabs: zero box styles or display overrides on [hidden="until-found"] panel itself! */
+  .wx-panel { grid-area: 1 / 1; min-width: 0; }
+  .wx-thread-inner {
+    padding: 14px 16px 16px;
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  .wx-ctx-banner {
+    font-size: 12.5px; color: var(--ink-2);
+    background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent-2);
+    padding: 8px 12px; border-radius: 9px;
+  }
+  .wx-msg {
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .wx-avatar {
+    width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 900; color: #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22); margin-top: 2px;
+  }
+  .wx-msg-main { flex: 1; min-width: 0; max-width: 860px; }
+  .wx-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+    font-size: 12px; margin-bottom: 4px;
+  }
+  .wx-sender { font-weight: 800; color: var(--ink); }
+  .wx-role-pill {
+    font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+    background: var(--accent-2-soft); color: var(--accent-2);
+  }
+  .wx-time { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); }
+  .wx-star {
+    font-size: 10.5px; font-weight: 800; color: var(--accent-3);
+    background: var(--accent-3-soft); padding: 1px 7px; border-radius: 999px;
+  }
+  .wx-bubble {
+    position: relative; display: inline-block; max-width: 100%;
+    background: rgba(30, 41, 59, 0.92); color: #f1f5f9;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 3px 12px 12px 12px;
+    padding: 9px 13px; font-size: 13.5px; line-height: 1.62;
+    word-break: break-word;
+  }
+  body[data-theme="light"] .wx-bubble {
+    background: #ffffff; color: #0f172a;
+    border-color: #dbe4f0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .wx-msg.is-key .wx-bubble {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent-soft) 38%, var(--surface-solid));
+    box-shadow: 0 3px 14px var(--accent-glow);
+  }
+  body[data-theme="light"] .wx-msg.is-key .wx-bubble {
+    background: color-mix(in srgb, var(--accent-soft) 55%, #ffffff);
+  }
+  .wx-mention { color: var(--accent-2); font-weight: 700; }
+  .wx-att-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface-soft); border: 1px solid var(--line);
+    padding: 4px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--accent-2);
+  }
+  details.wx-fold {
+    align-self: center; width: 100%; max-width: 680px;
+    background: rgba(148, 163, 184, 0.1); border: 1px dashed var(--line);
+    border-radius: 999px; padding: 4px 14px; font-size: 12px; color: var(--ink-3);
+    text-align: center;
+  }
+  details.wx-fold[open] { border-radius: 12px; padding: 8px 14px; text-align: left; }
+  details.wx-fold summary { cursor: pointer; font-weight: 600; user-select: none; }
+  details.wx-fold summary:hover { color: var(--accent-2); }
+  .wx-fold-list { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); display: grid; gap: 4px; font-size: 12px; }
+
+  /* Tabs with View Transitions API support */
+  .tabs {
+    position: sticky; top: 0; z-index: 25;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(12px);
+    padding: 14px 0 10px; margin-top: 12px;
+    display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid var(--line);
+  }
+  .tab {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink-2);
+    padding: 8px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+    white-space: nowrap; width: fit-content;
+    transition: color 0.16s ease, border-color 0.16s ease;
+  }
+  .tab:hover { color: var(--ink); border-color: var(--accent); }
+  .tab.active {
+    color: #ffffff;
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 4px 14px var(--accent-glow);
+    view-transition-name: active-tab-pill;
+  }
+  .tab .cnt { opacity: 0.85; font-size: 11.5px; margin-left: 4px; font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+
+  /* Panels & Bento Sections */
+  .panel { display: none; margin-top: 16px; }
+  .panel.active { display: block; }
+  .panel-heading-focus:focus { outline: none; }
+
+  .section {
+    background: var(--surface); backdrop-filter: blur(16px);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow);
+    scroll-margin-top: 74px;
+  }
+
+  /* Scroll-Driven Entry Reveal (Progressive Enhancement per modern-web-guidance) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes card-reveal-up {
+        from { opacity: 0.35; transform: translateY(18px) scale(0.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .panel.active > .section,
+      .panel.active > .dual-grid > .section {
+        animation: card-reveal-up auto ease-out backwards;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 20%;
+      }
+    }
+  }
+
+  .sec-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px;
+  }
+  .sec-head h2 { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px; width: fit-content; }
+  .sec-bar { width: 4px; height: 17px; border-radius: 3px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); display: inline-block; }
+  .sec-sub { font-size: 12px; color: var(--ink-3); }
+
+  /* Evidence Chip */
+  .eids { display: inline-flex; flex-wrap: wrap; gap: 5px; margin-left: 5px; vertical-align: middle; }
+  .eid-chip {
+    display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 6px;
+    font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+    background: var(--accent-soft); color: var(--accent);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .eid-chip:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 3px 10px var(--accent-glow); }
+
+  /* Key Numbers Grid */
+  .num-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+  .num-card {
+    position: relative; overflow: hidden;
+    background: var(--surface-soft); border: 1px solid var(--line); border-top: 2.5px solid var(--accent);
+    border-radius: 13px; padding: 14px 15px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .num-card:nth-child(2n) { border-top-color: var(--accent-2); }
+  .num-card:nth-child(3n) { border-top-color: var(--accent-3); }
+  .num-val { font-size: 21px; font-weight: 900; color: var(--accent); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .num-card:nth-child(2n) .num-val { color: var(--accent-2); }
+  .num-card:nth-child(3n) .num-val { color: var(--accent-3); }
+  .num-lbl { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .num-note { font-size: 12px; color: var(--ink-3); }
+
+  /* Case 2 Superposition Module 1: 3-Column Key People Spotlight Cards */
+  .people-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .person-card {
+    background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px;
+    padding: 15px 16px; display: flex; flex-direction: column; gap: 10px;
+    position: relative; overflow: hidden;
+  }
+  .person-top { display: flex; align-items: center; gap: 11px; }
+  .person-avatar {
+    width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; color: #ffffff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 4px 12px var(--accent-glow);
+  }
+  .person-card[data-accent="amber"] .person-avatar { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+  .person-card[data-accent="violet"] .person-avatar { background: linear-gradient(135deg, #8b5cf6, #3b82f6); }
+  .person-name { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .person-role {
+    display: inline-block; margin-top: 3px; font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-2-soft); color: var(--accent-2);
+  }
+  .person-card[data-accent="amber"] .person-role { background: var(--accent-3-soft); color: var(--accent-3); }
+  .person-pts { margin: 0; padding: 0 0 0 16px; font-size: 13px; color: var(--ink-2); display: grid; gap: 6px; }
+
+  /* Case 2 Superposition Module 2: Left-Neon Dual-Column Topic / Project Map */
+  .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .topic-card {
+    background: var(--surface-soft); border: 1px solid var(--line);
+    border-left: 4px solid var(--accent-2); border-radius: 13px;
+    padding: 15px 16px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .topic-card[data-accent="emerald"] { border-left-color: var(--accent); }
+  .topic-card[data-accent="amber"] { border-left-color: var(--accent-3); }
+  .topic-card[data-accent="violet"] { border-left-color: #8b5cf6; }
+  .topic-card[data-accent="rose"] { border-left-color: #f43f5e; }
+  .topic-idx {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%; font-size: 11.5px; font-weight: 800;
+    background: var(--accent-2-soft); color: var(--accent-2); margin-right: 6px;
+  }
+  .topic-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .topic-sub { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  .topic-desc { font-size: 13.5px; color: var(--ink-2); }
+  .topic-foot { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .metric-pill {
+    font-size: 11.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+    background: var(--accent-2-soft); color: var(--accent-2); border: 1px solid rgba(56, 189, 248, 0.25);
+  }
+
+  /* Dual Asymmetric Grid for Highlights + Timeline */
+  .dual-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+  .dual-grid > .section { margin-bottom: 16px; }
+
+  /* Highlight Items */
+  .hl-list { display: grid; gap: 10px; }
+  .hl-item {
+    padding: 13px 15px; border-radius: 12px; background: var(--surface-soft);
+    border: 1px solid var(--line); border-left: 3.5px solid var(--accent);
+  }
+  .hl-title { font-weight: 800; font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+  .hl-body { font-size: 13.5px; color: var(--ink-2); }
+
+  /* Vertical Laser Event Timeline */
+  .timeline { position: relative; padding-left: 22px; border-left: 2px solid var(--line-strong); display: grid; gap: 14px; }
+  .tl-item { position: relative; }
+  .tl-dot {
+    position: absolute; left: -28px; top: 5px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent-2); border: 2px solid var(--surface-solid); box-shadow: 0 0 10px var(--accent-2);
+  }
+  .tl-time { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent-2); }
+  .tl-title { font-size: 14px; font-weight: 800; color: var(--ink); margin: 2px 0; }
+  .tl-detail { font-size: 13px; color: var(--ink-2); }
+
+  /* Case 2 + Case 1 Superposition Module 3: Opportunity Radar & Action Signals */
+  .signal-list { display: grid; gap: 9px; }
+  .signal-row {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 11px; align-items: center;
+    padding: 12px 15px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--line);
+  }
+  .sig-cat {
+    font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 8px;
+    background: var(--accent-3-soft); color: var(--accent-3); white-space: nowrap;
+  }
+  .sig-main { font-size: 13.5px; color: var(--ink-2); }
+  .sig-arrow { color: var(--accent); font-weight: 800; margin: 0 6px; }
+  .sig-act { color: var(--ink); font-weight: 700; }
+
+  /* Q&A Cards */
+  .qa-card { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .qa-q { font-weight: 800; font-size: 14.5px; color: var(--ink); margin-bottom: 6px; }
+  .qa-a { font-size: 13.5px; color: var(--ink-2); padding-left: 12px; border-left: 2.5px solid var(--accent); }
+  .tag-mini { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); margin-right: 6px; }
+
+  /* Scope Audit & Verdict Pills */
+  .verdict { display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 7px; white-space: nowrap; }
+  .verdict.in-scope { background: var(--ok-soft); color: var(--ok); }
+  .verdict.out-scope { background: var(--danger-soft); color: var(--danger); }
+  .verdict.ambiguous { background: var(--accent-3-soft); color: var(--accent-3); }
+  .risk-callout {
+    margin-top: 7px; padding: 7px 10px; border-radius: 8px; font-size: 12.5px;
+    background: var(--danger-soft); color: var(--danger); border-left: 3px solid var(--danger);
+  }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; font-weight: 800; color: var(--ink-3); background: var(--surface-soft); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .domain-pill {
+    display: inline-block; margin-top: 4px; font-family: var(--font-mono); font-size: 11px;
+    color: var(--ink-3); background: var(--surface-soft); border: 1px solid var(--line);
+    padding: 1px 7px; border-radius: 5px;
+  }
+
+  /* Interactive Checklists + SVG Celebration Ring */
+  .hw-hero-bar {
+    display: flex; align-items: center; gap: 16px; padding: 12px 15px; margin-bottom: 14px;
+    background: var(--surface-soft); border: 1px solid var(--line); border-radius: 13px;
+  }
+  .check-list { display: grid; gap: 9px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft);
+    transition: opacity 0.16s ease, border-color 0.16s ease;
+  }
+  .check-item:hover { border-color: var(--accent); }
+  .check-item.done { opacity: 0.66; }
+  .check-item.done .check-main { text-decoration: line-through; color: var(--ink-3); }
+  .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+  .check-content { flex: 1; min-width: 0; }
+  .check-main { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .check-meta { font-size: 12.5px; color: var(--ink-3); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  /* Raw Messages Search Toolbar */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .input, .select {
+    border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink);
+    padding: 8px 12px; border-radius: 9px; font-size: 13.5px;
+  }
+  .input { flex: 1; min-width: 210px; }
+  .input:focus, .select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .filter-chip {
+    border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink-2);
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  }
+  .filter-chip.on { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .msg-row {
+    padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px;
+    display: grid; grid-template-columns: 80px 1fr; gap: 10px;
+  }
+  .msg-row:hover { background: var(--surface-soft); }
+  .msg-row.nested { border-left: 3px solid var(--accent-3); padding-left: 11px; }
+  .msg-id-col { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent); }
+  .msg-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 3px; }
+  .msg-sender { font-weight: 800; color: var(--ink); }
+  .msg-time { font-size: 12px; color: var(--ink-3); font-family: var(--font-mono); }
+  .msg-body { color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+
+  /* Stats & SVG Waveform Panel */
+  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 48px; gap: 10px; align-items: center; margin-bottom: 9px; font-size: 13px; }
+  .bar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-weight: 600; cursor: pointer; }
+  .bar-name:hover { color: var(--accent); text-decoration: underline; }
+  .bar-track { height: 10px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; }
+  .bar-num { text-align: right; font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+
+  /* Top-Layer <dialog> Evidence Slide-Over Drawer (per animate-to-from-top-layer) */
+  dialog.evidence-dialog {
+    inset: 0 0 0 auto;
+    width: min(520px, 94vw);
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--line-strong);
+    background: var(--surface-solid);
+    color: var(--ink);
+    box-shadow: -14px 0 42px rgba(2, 6, 23, 0.55);
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.26s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateX(100%);
+    }
+  }
+  dialog.evidence-dialog::backdrop {
+    background-color: rgba(2, 6, 23, 0);
+    backdrop-filter: blur(0px);
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: 0.26s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  :is(dialog.evidence-dialog[open]):where(:not([data-closing])) {
+    opacity: 1;
+    display: flex;
+    flex-direction: column;
+    @starting-style {
+      opacity: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateX(0);
+      @starting-style {
+        transform: translateX(100%);
+      }
+    }
+    &::backdrop {
+      background-color: rgba(2, 6, 23, 0.54);
+      backdrop-filter: blur(4px);
+      @starting-style {
+        background-color: rgba(2, 6, 23, 0);
+        backdrop-filter: blur(0px);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog.evidence-dialog,
+    dialog.evidence-dialog::backdrop {
+      transition-duration: 0.1s;
+    }
+  }
+  .drawer-hd {
+    padding: 16px 20px; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: var(--surface-soft);
+  }
+  .drawer-hd h3 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--ink); }
+  .drawer-bd { padding: 16px 20px; overflow-y: auto; flex: 1; }
+  .ctx-msg {
+    padding: 11px 13px; border-radius: 11px; border: 1px solid var(--line);
+    margin-bottom: 9px; font-size: 13.5px; background: var(--surface-soft);
+  }
+  .ctx-msg.target {
+    background: var(--accent-soft); border: 1.5px solid var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .ctx-badge { font-size: 11px; font-weight: 800; color: var(--accent); margin-bottom: 4px; display: inline-flex; align-items: center; gap: 5px; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #0f172a; color: #ffffff; border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 90;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .prog-track { flex: 1; height: 9px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-3)); border-radius: 999px; transition: width 0.25s ease; width: 0%; }
+  .btn-mini {
+    border: 1px solid var(--line); background: var(--surface); color: var(--accent);
+    padding: 3px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; margin-left: 8px;
+  }
+  .btn-mini:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  @media (max-width: 920px) {
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .story-tablist,
+    body[data-mode="client"] .story-tablist,
+    body[data-mode="parent"] .story-tablist { grid-template-columns: 1fr; }
+    .people-grid { grid-template-columns: 1fr; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .dual-grid { grid-template-columns: 1fr; }
+    .num-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .chart-grid { grid-template-columns: 1fr; }
+    .stage-3d-wrap { height: 370px; }
+  }
+  @media (max-width: 520px) {
+    .shell { padding: 14px 12px 64px; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .num-grid { grid-template-columns: 1fr; }
+    .hero { padding: 16px 15px; }
+    .hero h1 { font-size: 20px; }
+    .section { padding: 15px 14px; }
+    .signal-row { grid-template-columns: 1fr; gap: 5px; }
+    .msg-row { grid-template-columns: 1fr; gap: 4px; }
+    .sankey-svg { display: none; }
+    .stage-ticker { bottom: 42px; padding: 5px 9px; }
+    .ticker-badge { display: none; }
+  }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .shell { padding: 0; max-width: 100%; }
+    .hero-actions, .tabs, .toolbar, .pager, dialog, .toast, #btnCopyCp, .btn-mini, .stage-3d-wrap { display: none !important; }
+    .panel { display: block !important; }
+    #panel-raw { display: none !important; }
+    .section, .hero, .kpi { box-shadow: none; break-inside: avoid; background: #fff !important; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-top">
+      <div style="flex:1; min-width:260px;">
+        <div class="badge-row" id="badgeRow"></div>
+        <h1 id="pageTitle"></h1>
+        <div class="hero-meta" id="heroMeta"></div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn" id="btnToggleTheme" title="切换星曜深空 / 昼光精读主题">☀️ 昼光模式</button>
+        <button type="button" class="btn" id="btnToggleMotion">⏸ 暂停动效</button>
+        <button type="button" class="btn" id="btnPrint">打印 / 存 PDF</button>
+        <button type="button" class="btn primary" id="btnCopyMd">复制 Markdown 摘要</button>
+      </div>
+    </div>
+    <div class="hero-summary" id="heroSummary" style="display:none;"></div>
+  </header>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <!-- Live Animated SVG Signal-to-Noise Prism Sankey -->
+  <section class="prism-sankey-card" id="noiseBox" style="display:none;"></section>
+
+  <!-- Continuation Checkpoint Anchor -->
+  <section class="checkpoint" id="checkpointBox" style="display:none;">
+    <div class="cp-left">
+      <div class="cp-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        下次续读锚点 · 自动跳过重叠消息
+      </div>
+      <div class="cp-text" id="cpText"></div>
+      <div class="cp-sub" id="cpSub"></div>
+    </div>
+    <button type="button" class="btn" id="btnCopyCp">复制续读锚点文本</button>
+  </section>
+
+  <!-- Real Three.js 3D Interactive Holographic Galaxy & Vortex Stage -->
+  <section class="stage-3d-wrap" id="prism3dWrap">
+    <div class="stage-hud-top">
+      <div class="stage-hud-title">
+        <div class="kicker">Three.js 3D Holographic Telemetry</div>
+        <div class="main" id="stage3dHeading">群聊三维人物引力网与 #M 原话星体</div>
+      </div>
+      <div class="stage-hud-controls">
+        <button type="button" class="hud-btn active" data-3d-view="galaxy">🌌 星系引力网</button>
+        <button type="button" class="hud-btn" data-3d-view="vortex">🌪️ 解包去噪流</button>
+        <button type="button" class="hud-btn" data-3d-view="helix">🧬 时间螺旋轴</button>
+        <button type="button" class="hud-btn" id="btnDenoise3d">⚡ 坍缩刷屏噪音</button>
+        <button type="button" class="hud-btn" id="btnExpand3d">⛶ 展开</button>
+      </div>
+    </div>
+    <canvas class="stage-3d-canvas" id="prism3dCanvas" aria-label="三维群聊互动关系与高价值信号星图"></canvas>
+    <div class="stage-tip" id="stage3dTip"></div>
+    <div class="stage-ticker" id="stageTicker" style="display:none;">
+      <span class="ticker-badge"><span class="ticker-dot"></span>群内原话播报 <span id="tickerIdx">1/1</span></span>
+      <button type="button" class="ticker-quote-btn" id="tickerQuoteBtn" title="点击弹出该条原话前后 3 条聊天记录"></button>
+      <div class="ticker-nav">
+        <button type="button" class="ticker-step" id="tickerPrev" aria-label="上一条原话">◀</button>
+        <button type="button" class="ticker-step" id="tickerNext" aria-label="下一条原话">▶</button>
+      </div>
+    </div>
+    <div class="stage-hud-bottom">
+      <div class="stage-legend">
+        <span><i class="lg-dot" style="background:#10b981;box-shadow:0 0 8px #10b981;"></i>核心发言星球（按信号量缩放）</span>
+        <span><i class="lg-dot" style="background:#38bdf8;box-shadow:0 0 8px #38bdf8;"></i>互动光子弧线</span>
+        <span><i class="lg-dot" style="background:#fbbf24;box-shadow:0 0 8px #fbbf24;"></i>可点击 #M 原话晶体</span>
+        <span><i class="lg-dot" style="background:#94a3b8;"></i>外圈刷屏尘埃带</span>
+      </div>
+      <div class="stage-legend" style="color:#38bdf8;font-weight:700;">拖拽 360° 旋转 · 滚轮缩放 · 点击晶体直弹出处原话</div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabBar" role="tablist" aria-label="审阅台视图切换">
+    <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="overview">场景主台</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="resources">文档与链接 <span class="cnt" id="cntRes"></span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="raw">原消息检索 <span class="cnt" id="cntRaw"></span></button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="stats">热度波谱与排行</button>
+  </nav>
+
+  <main>
+    <div class="panel active" id="panel-overview" role="tabpanel"></div>
+    <div class="panel" id="panel-resources" role="tabpanel"></div>
+    <div class="panel" id="panel-raw" role="tabpanel"></div>
+    <div class="panel" id="panel-stats" role="tabpanel"></div>
+  </main>
+</div>
+
+<!-- Native Top-Layer Modal <dialog> for Verbatim Evidence Verification -->
+<dialog class="evidence-dialog" id="evidenceDialog" aria-labelledby="drawerTitle">
+  <div class="drawer-hd">
+    <h3 id="drawerTitle">原话核验与上下文</h3>
+    <button type="button" class="btn" id="btnCloseDrawer" autofocus>关闭 (Esc)</button>
+  </div>
+  <div class="drawer-bd" id="drawerBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="chatdigest-data" type="application/json">__CHATDIGEST_PAYLOAD__</script>
+<script>/*__THREE_MIN_JS__*/</script>
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById("chatdigest-data").textContent);
+  const digest = DATA.digest || {};
+  const summary = DATA.summary || {};
+  const stats = summary.stats || {};
+  const verify = DATA.verify || {};
+  const resources = DATA.resources || [];
+  const messages = DATA.messages || [];
+  const msgIdxById = new Map();
+  messages.forEach((m, i) => msgIdxById.set(m.id, i));
+
+  const mode = digest.mode || "camp";
+  document.body.setAttribute("data-mode", mode);
+
+  // Default theme: camp opens in jaw-dropping Cosmos Dark; client (deep blue) & parent (warm orange) open in crisp Light with dark 3D stage
+  let currentTheme = mode === "camp" ? "cosmos" : "light";
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get("theme") === "cosmos" || urlParams.get("theme") === "light") {
+    currentTheme = urlParams.get("theme");
+  }
+  function applyTheme(t) {
+    currentTheme = t;
+    document.body.setAttribute("data-theme", t);
+    const btn = document.getElementById("btnToggleTheme");
+    if (btn) btn.textContent = t === "cosmos" ? "☀️ 昼光模式" : "🌌 星曜深空";
+  }
+  applyTheme(currentTheme);
+
+  // Motion Pause/Resume control (WCAG 2.2.2 compliant)
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let motionPaused = prefersReduced;
+  function syncMotionState() {
+    if (motionPaused) document.body.setAttribute("data-motion", "paused");
+    else document.body.removeAttribute("data-motion");
+    const btn = document.getElementById("btnToggleMotion");
+    if (btn) btn.textContent = motionPaused ? "▶ 恢复动效" : "⏸ 暂停动效";
+  }
+  syncMotionState();
+  document.getElementById("btnToggleMotion").addEventListener("click", () => {
+    motionPaused = !motionPaused;
+    syncMotionState();
+  });
+
+  document.getElementById("btnToggleTheme").addEventListener("click", () => {
+    const next = currentTheme === "cosmos" ? "light" : "cosmos";
+    if (!document.startViewTransition || motionPaused) {
+      applyTheme(next);
+    } else {
+      document.startViewTransition(() => applyTheme(next));
+    }
+  });
+
+  const storageKey = "chatdigest_checks_" + (DATA.report_id || ((summary.group_name || "default") + "_" + mode));
+
+  function safeUrl(u) {
+    const s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  function domainLabel(u) {
+    const s = safeUrl(u);
+    if (!s) return "";
+    try {
+      const host = new URL(s).hostname.replace(/^www\./i, "");
+      if (host.includes("feishu.cn") || host.includes("larksuite.com")) return "飞书云端协作链接";
+      if (host.includes("github.com")) {
+        const parts = new URL(s).pathname.split("/").filter(Boolean);
+        return parts.length >= 2 ? `GitHub · ${parts[0]}/${parts[1]}` : "GitHub 开源项目";
+      }
+      if (host.includes("qq.com")) return "腾讯文档 / 官方链接";
+      return host;
+    } catch {
+      return "已核验原文链接";
+    }
+  }
+
+  const modeMap = {
+    camp: "训练营干货 & 社群商业情报台",
+    client: "客户 / 项目合同超纲与风控台",
+    parent: "家长群分科作业与通知打卡台",
+  };
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2100);
+  }
+
+  async function copyText(txt, okMsg) {
+    try {
+      await navigator.clipboard.writeText(txt);
+      showToast(okMsg || "已复制到剪贴板");
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+      showToast(okMsg || "已复制到剪贴板");
+    }
+  }
+
+  function eidsHtml(eids) {
+    if (!eids || !eids.length) return "";
+    return '<span class="eids">' + eids.map(id =>
+      `<button type="button" class="eid-chip" data-eid="${esc(id)}" title="点击弹出原话与前后 3 条上下文">#${esc(id)}</button>`
+    ).join("") + "</span>";
+  }
+
+  // Header & Badges
+  document.getElementById("pageTitle").textContent = digest.title || summary.group_name || "微信群聊超维审阅台";
+  document.getElementById("badgeRow").innerHTML = `
+    <span class="pill"><span class="pill-dot"></span>${esc(modeMap[mode] || mode)}</span>
+    <span class="pill verified">✓ 已过防编造门禁 · 校验 ${verify.checked_citations || 0} 处原话 · 0 处串人</span>
+    ${stats.wrapper_cards ? `<span class="pill neutral">拆解 ${stats.wrapper_cards} 张合并子卡</span>` : (stats.nested_messages ? `<span class="pill neutral">含嵌套转发 ${stats.nested_messages} 条</span>` : "")}
+    ${stats.duplicates_removed ? `<span class="pill neutral">自动去重 ${stats.duplicates_removed} 条</span>` : ""}
+  `;
+  document.getElementById("heroMeta").innerHTML = `
+    <span>来源：${esc((summary.source_files || []).join("、"))}</span>
+    <span>时间跨度：${esc(stats.start_time || "-")} — ${esc(stats.end_time || "-")}</span>
+    <span>生成于：${esc(summary.generated_at || "")}</span>
+  `;
+  if (digest.executive_summary) {
+    const hs = document.getElementById("heroSummary");
+    hs.style.display = "block";
+    hs.textContent = digest.executive_summary;
+  }
+
+  // KPI Grid with Animated SVG Radial Gauges
+  const noisePct = Number(stats.noise_ratio_pct || 0);
+  const totalMsgs = Math.max(1, Number(stats.total_messages || 1));
+  const kpis = [
+    { v: stats.total_messages || 0, l: "展平有效消息", cls: "accent", pct: 100, col: "var(--accent)" },
+    { v: stats.speaker_count || 0, l: "参与发言成员", pct: Math.min(100, (stats.speaker_count || 1) * 7), col: "var(--accent-2)" },
+    { v: noisePct > 0 ? ("≈" + noisePct + "%") : ((stats.days_span || 0) + " 天"), l: noisePct > 0 ? "已折叠刷屏噪音" : "持续活跃跨度", cls: noisePct > 0 ? "accent" : "", pct: noisePct > 0 ? noisePct : 78, col: "var(--accent-3)" },
+    { v: resources.length, l: "全量抓取链接", pct: Math.min(100, 35 + resources.length * 10), col: "var(--accent-2)" },
+    { v: stats.question_count || 0, l: "真实提问信号", pct: Math.min(100, 30 + (stats.question_count || 0) * 10), col: "#a78bfa" },
+    { v: "100%", l: "原话门禁核验率", cls: "accent", pct: 100, col: "var(--ok)" },
+  ];
+  document.getElementById("kpiGrid").innerHTML = kpis.map(k => {
+    const circ = 94.2;
+    const offset = (circ * (1 - Math.max(0.08, Math.min(1, k.pct / 100)))).toFixed(1);
+    return `<div class="kpi">
+      <div>
+        <div class="kpi-val ${k.cls || ""}">${esc(k.v)}</div>
+        <div class="kpi-lbl">${esc(k.l)}</div>
+      </div>
+      <svg class="kpi-ring" viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="track" cx="18" cy="18" r="15"></circle>
+        <circle class="prog" cx="18" cy="18" r="15" style="--ring-offset:${offset};stroke:${k.col};"></circle>
+      </svg>
+    </div>`;
+  }).join("");
+
+  // Live Animated SVG Signal Prism Sankey Stream
+  const nb = document.getElementById("noiseBox");
+  if ((stats.noise_messages || 0) > 0 || totalMsgs >= 10) {
+    const bd = stats.noise_breakdown || [];
+    const sigCount = stats.signal_messages || (totalMsgs - (stats.noise_messages || 0));
+    const noiseCount = stats.noise_messages || 0;
+    const topicShortLine = ((digest.topic_overview || []).map(t => String(t.title || "").slice(0, 6)).slice(0, 4).join(" · "))
+      || ((digest.highlights || []).map(h => String(h.title || "").slice(0, 7)).slice(0, 3).join(" · "))
+      || "核心通知 · 关键问答 · 行动待办";
+    nb.style.display = "block";
+    nb.innerHTML = `
+      <div class="sankey-hd">
+        <div class="sankey-title">
+          <span>SVG 动态信号提纯棱镜</span>
+          ${noiseCount > 0 ? `<span class="noise-badge">已自动折叠 ${esc(noisePct)}% 刷屏噪音 · 提纯 ${esc(sigCount)} 条核心对话</span>` : `<span class="noise-badge">已核验 ${esc(sigCount)} 条核心沟通记录</span>`}
+        </div>
+        <div class="noise-tags">
+          ${bd.map(x => `<span class="noise-tag">${esc(x.reason)}：${esc(x.count)} 条</span>`).join("")}
+        </div>
+      </div>
+      <svg class="sankey-svg" viewBox="0 0 960 144" role="img" aria-label="群聊消息去噪分流动态示意图">
+        <defs>
+          <linearGradient id="gradIn" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0.9"/>
+          </linearGradient>
+          <linearGradient id="gradNoise" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.28"/>
+          </linearGradient>
+          <linearGradient id="gradSig1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="gradSig2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Base ribbons -->
+        <path d="M 176 72 C 245 72, 265 72, 332 72" fill="none" stroke="url(#gradIn)" stroke-width="18" stroke-linecap="round" opacity="0.26"/>
+        <path id="svgPathIn" d="M 176 72 C 245 72, 265 72, 332 72" fill="none" stroke="url(#gradIn)" stroke-width="3" class="flow-dash"/>
+
+        <path d="M 480 58 C 570 58, 605 26, 704 26" fill="none" stroke="url(#gradNoise)" stroke-width="11" stroke-linecap="round" opacity="0.32"/>
+        <path id="svgPathNoise" d="M 480 58 C 570 58, 605 26, 704 26" fill="none" stroke="#f59e0b" stroke-width="2" class="flow-dash"/>
+
+        <path d="M 480 72 C 580 72, 610 72, 704 72" fill="none" stroke="url(#gradSig1)" stroke-width="10" stroke-linecap="round" opacity="0.34"/>
+        <path id="svgPathSig1" d="M 480 72 C 580 72, 610 72, 704 72" fill="none" stroke="#10b981" stroke-width="2.4" class="flow-dash"/>
+
+        <path d="M 480 86 C 570 86, 605 118, 704 118" fill="none" stroke="url(#gradSig2)" stroke-width="8" stroke-linecap="round" opacity="0.34"/>
+        <path id="svgPathSig2" d="M 480 86 C 570 86, 605 118, 704 118" fill="none" stroke="#38bdf8" stroke-width="2.2" class="flow-dash"/>
+
+        <!-- Traveling SVG Photon Orbs -->
+        <circle r="4" fill="#38bdf8" class="svg-photon" data-path="svgPathIn" data-speed="0.55" data-phase="0.1"></circle>
+        <circle r="3.5" fill="#f59e0b" class="svg-photon" data-path="svgPathNoise" data-speed="0.42" data-phase="0.35"></circle>
+        <circle r="4" fill="#34d399" class="svg-photon" data-path="svgPathSig1" data-speed="0.52" data-phase="0.0"></circle>
+        <circle r="3.8" fill="#38bdf8" class="svg-photon" data-path="svgPathSig2" data-speed="0.48" data-phase="0.62"></circle>
+
+        <!-- Source Box -->
+        <rect x="8" y="44" width="168" height="56" rx="12" fill="rgba(15,23,42,0.78)" stroke="rgba(56,189,248,0.45)" stroke-width="1.3"/>
+        <text x="22" y="67" fill="#f8fafc" font-size="12.5" font-weight="800">微信合并输入 · ${esc(totalMsgs)} 条</text>
+        <text x="22" y="86" fill="#94a3b8" font-size="11">${esc(stats.wrapper_cards || 1)} 张卡片递归展平去重</text>
+
+        <!-- Center Prism Box -->
+        <rect x="332" y="40" width="148" height="64" rx="14" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="1.5"/>
+        <polygon points="352,72 360,60 368,72 360,84" fill="#10b981" opacity="0.9"/>
+        <text x="376" y="68" fill="currentColor" font-size="12.5" font-weight="800">ChatDigest 棱镜</text>
+        <text x="376" y="86" fill="#94a3b8" font-size="10.5">话题聚类 + 原话门禁</text>
+
+        <!-- Output Nodes with Concrete Content Themes (Dual-Theme High Contrast) -->
+        <rect x="704" y="6" width="248" height="40" rx="10" fill="var(--accent-3-soft)" stroke="rgba(245,158,11,0.48)" stroke-width="1.2"/>
+        <text x="716" y="23" fill="var(--accent-3)" font-size="11.8" font-weight="800">折叠刷屏噪音：${esc(noiseCount)} 条 (${esc(noisePct)}%)</text>
+        <text x="716" y="38" fill="var(--ink-2)" font-size="10.4">自动收起收到/+1/表情包/旧版接龙</text>
+
+        <rect x="704" y="52" width="248" height="40" rx="10" fill="var(--accent-soft)" stroke="rgba(16,185,129,0.52)" stroke-width="1.2"/>
+        <text x="716" y="69" fill="var(--accent)" font-size="11.8" font-weight="800">提纯有效对话：${esc(sigCount)} 条核心内容</text>
+        <text x="716" y="84" fill="var(--ink-2)" font-size="10.4">${esc(topicShortLine.slice(0, 22))}</text>
+
+        <rect x="704" y="98" width="248" height="40" rx="10" fill="var(--accent-2-soft)" stroke="rgba(56,189,248,0.48)" stroke-width="1.2"/>
+        <text x="716" y="115" fill="var(--accent-2)" font-size="11.8" font-weight="800">逐条锁死原话：${esc(verify.checked_citations || 0)} 处 #M 编号</text>
+        <text x="716" y="130" fill="var(--ink-2)" font-size="10.4">0 处串人 · 全量归档 ${esc(resources.length)} 份外部链接</text>
+      </svg>
+    `;
+  }
+
+  // Animate SVG Photon Orbs cleanly via requestAnimationFrame (works in live view & headless capture)
+  (function initSvgPhotons() {
+    const orbs = Array.from(document.querySelectorAll(".svg-photon"));
+    if (!orbs.length) return;
+    let t0 = performance.now();
+    function stepPhotons(now) {
+      const dt = (now - t0) / 1000;
+      if (!motionPaused) {
+        orbs.forEach(orb => {
+          const pid = orb.getAttribute("data-path");
+          const pEl = document.getElementById(pid);
+          if (!pEl || !pEl.getTotalLength) return;
+          const len = pEl.getTotalLength();
+          const spd = parseFloat(orb.getAttribute("data-speed") || "0.5");
+          const ph = parseFloat(orb.getAttribute("data-phase") || "0");
+          const prog = ((dt * spd) + ph) % 1;
+          const pt = pEl.getPointAtLength(prog * len);
+          orb.setAttribute("cx", pt.x.toFixed(1));
+          orb.setAttribute("cy", pt.y.toFixed(1));
+        });
+      }
+      requestAnimationFrame(stepPhotons);
+    }
+    requestAnimationFrame(stepPhotons);
+  })();
+
+  // Checkpoint Banner
+  const cp = (summary.checkpoint && summary.checkpoint.last_message) || null;
+  if (cp && cp.msg_id) {
+    document.getElementById("checkpointBox").style.display = "flex";
+    document.getElementById("cpText").innerHTML = `最后一条：<strong>${esc(cp.sender)}</strong>（${esc(cp.timestamp)}）「${esc(cp.content)}」 ${eidsHtml([cp.msg_id])}`;
+    document.getElementById("cpSub").textContent = "下次爬楼在电脑微信按 Ctrl+F 搜这句话即可接上；就算多选了旧消息，重新运行也会自动跳过。";
+    document.getElementById("btnCopyCp").addEventListener("click", () => copyText(cp.content, "已复制续读锚点原话"));
+  }
+
+  document.getElementById("cntRes").textContent = `(${resources.length})`;
+  document.getElementById("cntRaw").textContent = `(${messages.length})`;
+  document.getElementById("btnCopyMd").addEventListener("click", () => copyText(DATA.markdown_export || "", "已复制完整 Markdown 摘要"));
+  document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+  // LocalStorage checklist state
+  let checkState = {};
+  try { checkState = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch {}
+  function saveCheck(id, val) {
+    checkState[id] = val;
+    try { localStorage.setItem(storageKey, JSON.stringify(checkState)); } catch {}
+  }
+
+  // Build Overview Panel (Superposition of Macro Topic Panorama + WeChat Verbatim Theater + Case 1 + Case 2)
+  const ov = document.getElementById("panel-overview");
+  let ovHtml = `<div tabindex="-1" class="panel-heading-focus" id="focus-overview"></div>`;
+
+  // Helper: speaker avatar color & role label for WeChat Chat Theater
+  const avatarGrads = [
+    "linear-gradient(135deg,#10b981,#059669)",
+    "linear-gradient(135deg,#0284c7,#2563eb)",
+    "linear-gradient(135deg,#d97706,#ea580c)",
+    "linear-gradient(135deg,#7c3aed,#4f46e5)",
+    "linear-gradient(135deg,#e11d48,#db2777)",
+    "linear-gradient(135deg,#0d9488,#0891b2)",
+  ];
+  function speakerAvatarBg(name) {
+    let h = 0;
+    const s = String(name || "群");
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return avatarGrads[h % avatarGrads.length];
+  }
+  const speakerRoleLookup = new Map();
+  (digest.key_people || []).forEach(kp => {
+    if (kp.speaker && kp.role) speakerRoleLookup.set(kp.speaker, String(kp.role).split("·")[0].trim());
+  });
+  (digest.role_matrix || []).forEach(rm => {
+    if (rm.owner && rm.role) speakerRoleLookup.set(rm.owner, rm.role);
+  });
+  function inferRoleBadge(sender) {
+    if (speakerRoleLookup.has(sender)) return speakerRoleLookup.get(sender);
+    const s = String(sender || "");
+    if (s.includes("教练") || s.includes("导师")) return "主讲导师";
+    if (s.includes("助教")) return "营期助教";
+    if (s.includes("老师") || s.includes("班主任")) return "任课老师";
+    if (s.includes("家委")) return "班级家委";
+    if (s.includes("甲方")) return "客户甲方";
+    if (s.includes("我方")) return "项目我方";
+    return "";
+  }
+  function renderWxBubbleContent(m) {
+    const raw = String(m.c || "");
+    if (/^\[(图片|文件)\]/.test(raw)) {
+      return `<span class="wx-att-pill">🖼️ ${esc(raw)}</span>`;
+    }
+    let htmlStr = esc(raw.replace(/https?:\/\/[^\s]+/g, (u) => ` [${domainLabel(u)}] `));
+    htmlStr = htmlStr.replace(/@([\w\u4e00-\u9fff（）()\-]{1,12})/g, '<span class="wx-mention">@$1</span>');
+    return htmlStr.replace(/\n/g, "<br/>");
+  }
+
+  // Synthesize fallback topic_overview & chat_threads automatically if omitted in digest.json
+  const accentsCycle = ["emerald", "cyan", "amber", "violet"];
+  const topicOverviewList = (digest.topic_overview && digest.topic_overview.length)
+    ? digest.topic_overview
+    : (digest.highlights || []).slice(0, 4).map((h, i, arr) => ({
+        title: h.title,
+        share_pct: Math.round(100 / Math.max(1, arr.length)),
+        msg_span: h.speaker ? `核心发言：${h.speaker}` : "",
+        accent: accentsCycle[i % accentsCycle.length],
+        summary: h.detail,
+        evidence_ids: h.evidence_ids || [],
+      }));
+
+  const chatThreadsList = (digest.chat_threads && digest.chat_threads.length)
+    ? digest.chat_threads
+    : topicOverviewList.slice(0, 4).map((t, i) => {
+        const anchorEid = (t.evidence_ids || [])[0] || (messages[0] && messages[0].id) || "M0001";
+        const centerIdx = msgIdxById.has(anchorEid) ? msgIdxById.get(anchorEid) : 0;
+        const sIdx = Math.max(0, centerIdx - 3);
+        const eIdx = Math.min(messages.length - 1, centerIdx + 4);
+        return {
+          topic: `现场 ${i + 1}：${t.title}`,
+          badge: `原话切片 #${messages[sIdx]?.id || anchorEid}`,
+          context_note: t.summary,
+          range_start: messages[sIdx]?.id || anchorEid,
+          range_end: messages[eIdx]?.id || anchorEid,
+          evidence_ids: t.evidence_ids || [anchorEid],
+        };
+      });
+
+  // 0. Flagship Content Section: Macro Storyline Panorama + Authentic WeChat Group Dialogue Theater
+  if (topicOverviewList.length && messages.length) {
+    const totalShare = Math.max(1, topicOverviewList.reduce((acc, x) => acc + Number(x.share_pct || 25), 0));
+    ovHtml += `<section class="section" id="storyTheaterSec">
+      <div class="sec-head">
+        <h2><span class="sec-bar"></span>全群聊了什么 · 内容脉络全景与微信原话现场</h2>
+        <span class="sec-sub">先用 10 秒扫完四大讨论板块占比，再点卡片直接看当时群里的真实多轮对话</span>
+      </div>
+
+      <div class="story-spectrum-wrap">
+        <div class="story-spectrum-hd">
+          <span><strong>📊 全群讨论内容构成</strong>（共 ${esc(messages.length)} 条原消息，已过滤折叠刷屏干扰）</span>
+          <span>点击任一脉络卡片切换下方微信群聊现场 ▾</span>
+        </div>
+        <div class="story-spectrum-bar" aria-hidden="true">
+          ${topicOverviewList.map((t, i) => {
+            const w = ((Number(t.share_pct || 25) / totalShare) * 100).toFixed(1);
+            const acc = t.accent || accentsCycle[i % accentsCycle.length];
+            return `<div class="spec-seg" data-accent="${esc(acc)}" style="width:${w}%" title="${esc(t.title)} (${esc(t.share_pct)}%)"></div>`;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="story-tablist" id="storyTabList" role="tablist" aria-label="全群核心话题脉络">
+        ${topicOverviewList.map((t, i) => {
+          const acc = t.accent || accentsCycle[i % accentsCycle.length];
+          const hasThread = i < chatThreadsList.length;
+          return `<button type="button" role="tab" class="story-tab" id="story-tab-${i}" data-story-idx="${i}" data-accent="${esc(acc)}" aria-selected="${i === 0 ? "true" : "false"}">
+            <div class="story-tab-top">
+              <span class="story-kicker">脉络 0${i + 1} · 占 ${esc(t.share_pct)}%</span>
+              ${t.msg_span ? `<span class="story-span">${esc(t.msg_span)}</span>` : ""}
+            </div>
+            <div class="story-title">${esc(t.title)}</div>
+            <div class="story-desc">${esc(t.summary)}</div>
+            <div class="story-cue">${hasThread ? `💬 查看对应群聊原话切片 (${esc(chatThreadsList[i].range_start)}—${esc(chatThreadsList[i].range_end)}) ➔` : ""}</div>
+          </button>`;
+        }).join("")}
+      </div>
+
+      ${chatThreadsList.length ? `<div class="wx-window">
+        <div class="wx-win-hd">
+          <div class="wx-win-title">
+            <span class="wx-green-dot"></span>
+            <span id="wxWinHeading">${esc(summary.group_name || "微信群聊")} · ${esc(chatThreadsList[0].topic || "原话对话现场")}</span>
+            <span class="tag-mini" id="wxWinBadge">${esc(chatThreadsList[0].badge || `${chatThreadsList[0].range_start}—${chatThreadsList[0].range_end}`)}</span>
+          </div>
+          <button type="button" class="btn" id="btnJumpAllRaw">查阅全部 ${esc(messages.length)} 条原消息 ➔</button>
+        </div>
+        <div class="wx-panels-host" id="wxPanelsHost">
+          ${chatThreadsList.map((th, idx) => {
+            const sIdx = msgIdxById.has(th.range_start) ? msgIdxById.get(th.range_start) : 0;
+            const eIdx = msgIdxById.has(th.range_end) ? msgIdxById.get(th.range_end) : Math.min(messages.length - 1, sIdx + 8);
+            const slice = messages.slice(Math.min(sIdx, eIdx), Math.max(sIdx, eIdx) + 1);
+            const keySet = new Set(th.evidence_ids || []);
+
+            // Group consecutive noise rows into expandable <details class="wx-fold">
+            let bubblesHtml = "";
+            let p = 0;
+            while (p < slice.length) {
+              const cur = slice[p];
+              if (cur.n) {
+                let q = p + 1;
+                while (q < slice.length && slice[q].n) q++;
+                const folded = slice.slice(p, q);
+                const sampleTxt = Array.from(new Set(folded.map(x => String(x.c || "").slice(0, 10)))).slice(0, 3).join(" / ");
+                bubblesHtml += `<details class="wx-fold">
+                  <summary>🔇 已自动收起中间 ${folded.length} 条「${esc(sampleTxt)}」刷屏消息（点击可展开核对）</summary>
+                  <div class="wx-fold-list">
+                    ${folded.map(fm => `<div><span class="msg-id-col">#${esc(fm.id)}</span> <strong>${esc(fm.s)}</strong>（${esc(fm.t.slice(5))}）：${esc(fm.c)}</div>`).join("")}
+                  </div>
+                </details>`;
+                p = q;
+              } else {
+                const isKey = keySet.has(cur.id);
+                const roleLbl = inferRoleBadge(cur.s);
+                const ch = Array.from(String(cur.s || "群"))[0] || "群";
+                bubblesHtml += `<div class="wx-msg ${isKey ? "is-key" : ""}">
+                  <div class="wx-avatar" style="background:${speakerAvatarBg(cur.s)};">${esc(ch)}</div>
+                  <div class="wx-msg-main">
+                    <div class="wx-meta">
+                      <span class="wx-sender">${esc(cur.s)}</span>
+                      ${roleLbl ? `<span class="wx-role-pill">${esc(roleLbl)}</span>` : ""}
+                      <span class="wx-time">${esc(cur.t.slice(5))}</span>
+                      <button type="button" class="eid-chip" data-eid="${esc(cur.id)}" title="点击查看前后上下文">#${esc(cur.id)}</button>
+                      ${isKey ? '<span class="wx-star">★ 关键原话</span>' : ""}
+                    </div>
+                    <div class="wx-bubble">${renderWxBubbleContent(cur)}</div>
+                  </div>
+                </div>`;
+                p++;
+              }
+            }
+
+            return `<div class="wx-panel" id="wx-panel-${idx}" role="tabpanel" aria-labelledby="story-tab-${idx}" ${idx === 0 ? "" : 'hidden="until-found"'}>
+              <div class="wx-thread-inner">
+                ${th.context_note ? `<div class="wx-ctx-banner"><strong>现场导读：</strong>${esc(th.context_note)}</div>` : ""}
+                ${bubblesHtml}
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>` : ""}
+    </section>`;
+  }
+
+  // 1. Key Numbers Grid
+  if ((digest.key_numbers || []).length) {
+    ovHtml += `<section class="section">
+      <div class="sec-head"><h2><span class="sec-bar"></span>关键数字速览</h2><span class="sec-sub">门槛、规模、周期与实测指标一屏扫完</span></div>
+      <div class="num-grid">
+        ${digest.key_numbers.map(kn => `
+          <div class="num-card">
+            <div class="num-val">${esc(kn.value)}</div>
+            <div class="num-lbl">${esc(kn.label)}</div>
+            ${kn.note ? `<div class="num-note">${esc(kn.note)}</div>` : ""}
+            <div style="margin-top:auto;padding-top:5px;">${eidsHtml(kn.evidence_ids)}</div>
+          </div>
+        `).join("")}
+      </div>
+    </section>`;
+  }
+
+  // 2. Case 2 Superposition: 3-Column Key People Spotlight Cards
+  if ((digest.key_people || []).length) {
+    ovHtml += `<section class="section">
+      <div class="sec-head"><h2><span class="sec-bar"></span>重点人物 · 核心分享与实战战绩</h2><span class="sec-sub">提纯高信噪比发言人干货，每张卡片均可点编号查原话</span></div>
+      <div class="people-grid">
+        ${digest.key_people.map(kp => {
+          const initial = Array.from(String(kp.speaker || "群"))[0] || "群";
+          return `<div class="person-card" data-accent="${esc(kp.accent || "emerald")}">
+            <div class="person-top">
+              <div class="person-avatar">${esc(initial)}</div>
+              <div>
+                <div class="person-name">${esc(kp.speaker)}</div>
+                <span class="person-role">${esc(kp.role || "核心分享")}</span>
+              </div>
+            </div>
+            <ul class="person-pts">
+              ${(kp.points || []).map(pt => `<li>${esc(pt)}</li>`).join("")}
+            </ul>
+            <div style="margin-top:auto;padding-top:4px;">${eidsHtml(kp.evidence_ids)}</div>
+          </div>`;
+        }).join("")}
+      </div>
+    </section>`;
+  }
+
+  // 3. Case 2 Superposition: Dual-Column Left-Neon Topic / Project Map
+  if ((digest.topic_map || []).length) {
+    ovHtml += `<section class="section">
+      <div class="sec-head"><h2><span class="sec-bar"></span>重点玩法与赛道项目地图</h2><span class="sec-sub">群内验证跑通的方法模块与商业方向</span></div>
+      <div class="topic-grid">
+        ${digest.topic_map.map((tm, idx) => `
+          <div class="topic-card" data-accent="${esc(tm.accent || "cyan")}">
+            <div>
+              <span class="topic-idx">${idx + 1}</span>
+              <span class="topic-title">${esc(tm.title)}</span>
+              ${tm.subtitle ? `<div class="topic-sub" style="margin-top:3px;">${esc(tm.subtitle)}</div>` : ""}
+            </div>
+            <div class="topic-desc">${esc(tm.summary)}</div>
+            <div class="topic-foot">
+              ${tm.metric_pill ? `<span class="metric-pill">${esc(tm.metric_pill)}</span>` : "<span></span>"}
+              ${eidsHtml(tm.evidence_ids)}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </section>`;
+  }
+
+  // 4. Highlights + Timeline (Asymmetric Dual-Column Magazine Layout when both exist)
+  const hasHl = (digest.highlights || []).length > 0;
+  const hasTl = (digest.timeline || []).length > 0;
+  const hlSec = hasHl ? `<section class="section">
+    <div class="sec-head"><h2><span class="sec-bar"></span>核心结论（先看这里）</h2><span class="sec-sub">点击编号即时核对前后文</span></div>
+    <div class="hl-list">
+      ${digest.highlights.map((h, i) => `
+        <div class="hl-item">
+          <div class="hl-title">${i + 1}. ${esc(h.title)} ${h.speaker ? `<span class="tag-mini">${esc(h.speaker)}</span>` : ""} ${eidsHtml(h.evidence_ids)}</div>
+          <div class="hl-body">${esc(h.detail)}</div>
+        </div>
+      `).join("")}
+    </div>
+  </section>` : "";
+
+  const tlSec = hasTl ? `<section class="section">
+    <div class="sec-head"><h2><span class="sec-bar"></span>核心事件时间线</h2><span class="sec-sub">关键拐点还原</span></div>
+    <div class="timeline">
+      ${digest.timeline.map(tl => `
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-time">${esc(tl.time)} ${eidsHtml(tl.evidence_ids)}</div>
+          <div class="tl-title">${esc(tl.title)}</div>
+          <div class="tl-detail">${esc(tl.detail)}</div>
+        </div>
+      `).join("")}
+    </div>
+  </section>` : "";
+
+  if (hasHl && hasTl && mode === "camp") {
+    ovHtml += `<div class="dual-grid">${hlSec}${tlSec}</div>`;
+  } else {
+    ovHtml += hlSec + tlSec;
+  }
+
+  if (mode === "camp") {
+    // 5. Case 2 + Case 1 Superposition: Opportunity Radar & Demand Signals
+    if ((digest.opportunity_signals || []).length) {
+      ovHtml += `<section class="section">
+        <div class="sec-head"><h2><span class="sec-bar"></span>值得跟进的需求与机会信号雷达</h2><span class="sec-sub">从群友真实卡点与提问中捕获产品/合作机会</span></div>
+        <div class="signal-list">
+          ${digest.opportunity_signals.map(sig => `
+            <div class="signal-row">
+              <span class="sig-cat">${esc(sig.category || "机会信号")}</span>
+              <div class="sig-main">
+                ${sig.speaker ? `<strong>${esc(sig.speaker)}：</strong>` : ""}${esc(sig.signal)}
+                <span class="sig-arrow">➔</span>
+                <span class="sig-act">${esc(sig.action)}</span>
+              </div>
+              <div>${eidsHtml(sig.evidence_ids)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </section>`;
+    }
+
+    if ((digest.qa_items || []).length) {
+      ovHtml += `<section class="section">
+        <div class="sec-head"><h2><span class="sec-bar"></span>高频答疑精华</h2><span class="sec-sub">${digest.qa_items.length} 组高频实操问答</span></div>
+        ${digest.qa_items.map(qa => `
+          <div class="qa-card">
+            <div class="qa-q">${qa.category ? `<span class="tag-mini">${esc(qa.category)}</span>` : ""}Q：${esc(qa.question)}</div>
+            <div class="qa-a"><strong>${esc(qa.responder || "群内答复")}：</strong>${esc(qa.answer)} ${eidsHtml(qa.evidence_ids)}</div>
+          </div>
+        `).join("")}
+      </section>`;
+    }
+
+    if ((digest.playbooks || []).length) {
+      ovHtml += `<section class="section">
+        <div class="sec-head"><h2><span class="sec-bar"></span>可直接照做的经验与方法</h2></div>
+        <div class="hl-list">
+          ${digest.playbooks.map(pb => `
+            <div class="hl-item">
+              <div class="hl-title">${esc(pb.title)} ${pb.speaker ? `<span class="tag-mini">${esc(pb.speaker)}</span>` : ""} ${eidsHtml(pb.evidence_ids)}</div>
+              <div class="hl-body">${esc(pb.steps)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </section>`;
+    }
+
+    if ((digest.open_questions || []).length) {
+      ovHtml += `<section class="section">
+        <div class="sec-head"><h2><span class="sec-bar"></span>待跟进 / 尚未解决的提问</h2></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>问题</th><th>提问人</th><th>状态</th><th>原话</th></tr></thead>
+          <tbody>${digest.open_questions.map(oq => `
+            <tr><td>${esc(oq.question)}</td><td>${esc(oq.asker || "-")}</td><td><span class="tag-mini">${esc(oq.status || "待跟进")}</span></td><td>${eidsHtml(oq.evidence_ids)}</td></tr>
+          `).join("")}</tbody>
+        </table></div>
+      </section>`;
+    }
+  } else if (mode === "client") {
+    if ((digest.scope_audit || []).length) {
+      const vCls = v => v === "合同内应做" ? "in-scope" : (v === "口头新增超纲" ? "out-scope" : "ambiguous");
+      ovHtml += `<section class="section">
+        <div class="sec-head"><h2><span class="sec-bar"></span>需求边界核对（合同内 vs 口头超纲）</h2><span class="sec-sub">每条判定均绑定逐字原话与隐性顺延风控</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>判定</th><th>事项与说明</th><th>条款 / 依据</th><th>原话摘录与核验</th></tr></thead>
+          <tbody>${digest.scope_audit.map(sc => `
+            <tr>
+              <td><span class="verdict ${vCls(sc.verdict)}">${esc(sc.verdict)}</span></td>
+              <td><strong>${esc(sc.item)}</strong>${sc.reason ? `<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">${esc(sc.reason)}</div>` : ""}${sc.hidden_risk ? `<div class="risk-callout"><strong>隐性风控：</strong>${esc(sc.hidden_risk)}</div>` : ""}</td>
+              <td>${esc(sc.basis || "-")}</td>
+              <td>「${esc(sc.verbatim_quote || "")}」 ${eidsHtml(sc.evidence_ids)}</td>
+            </tr>
+          `).join("")}</tbody>
+        </table></div>
+      </section>`;
+    }
+    if ((digest.commitments || []).length) {
+      ovHtml += `<section class="section">
+        <div class="sec-head"><h2><span class="sec-bar"></span>承诺兑现与回应追踪</h2><span class="sec-sub">可勾选已确认事项（本地保存）</span></div>
+        <div class="check-list">
+          ${digest.commitments.map((cm, idx) => {
+            const cid = "cm_" + idx;
+            const checked = !!checkState[cid];
+            return `<label class="check-item ${checked ? "done" : ""}" data-cid="${cid}">
+              <input type="checkbox" ${checked ? "checked" : ""} />
+              <div class="check-content">
+                <div class="check-main"><span class="tag-mini">${esc(cm.status || "待确认")}</span>${esc(cm.owner || "")}：${esc(cm.content)}</div>
+                <div class="check-meta"><span>截止：${esc(cm.deadline || "未明确")}</span>${cm.verbatim_quote ? `<span>原话：「${esc(cm.verbatim_quote)}」</span>` : ""}${eidsHtml(cm.evidence_ids)}</div>
+              </div>
+            </label>`;
+          }).join("")}
+        </div>
+      </section>`;
+    }
+    if ((digest.risk_breakpoints || []).length) {
+      ovHtml += `<section class="section">
+        <div class="sec-head"><h2><span class="sec-bar"></span>风险信号与态度断点</h2></div>
+        ${digest.risk_breakpoints.map((bp, idx) => `
+          <div class="qa-card">
+            <div class="qa-q"><span class="verdict out-scope" style="margin-right:6px;">${esc(bp.stage || "断点")}</span>${esc(bp.speaker || "")}：「${esc(bp.verbatim_quote || "")}」 ${eidsHtml(bp.evidence_ids)}</div>
+            <div class="qa-a"><strong>诊断：</strong>${esc(bp.diagnosis || "")}${bp.suggested_reply ? `<br/><strong>建议回复：</strong><span id="bp-reply-${idx}">${esc(bp.suggested_reply)}</span><button type="button" class="btn-mini" data-copy-reply="bp-reply-${idx}">一键复制回复</button>` : ""}</div>
+          </div>
+        `).join("")}
+      </section>`;
+    }
+    if ((digest.role_matrix || []).length) {
+      ovHtml += `<section class="section">
+        <div class="sec-head"><h2><span class="sec-bar"></span>人员分工职责表</h2></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>人员</th><th>角色</th><th>负责事项</th><th>原话</th></tr></thead>
+          <tbody>${digest.role_matrix.map(rm => `
+            <tr><td><strong>${esc(rm.owner)}</strong></td><td>${esc(rm.role || "-")}</td><td>${esc(rm.responsibilities)}</td><td>${eidsHtml(rm.evidence_ids)}</td></tr>
+          `).join("")}</tbody>
+        </table></div>
+      </section>`;
+    }
+  } else if (mode === "parent") {
+    if ((digest.homework_items || []).length) {
+      ovHtml += `<section class="section" data-prog-group="hw">
+        <div class="sec-head"><h2><span class="sec-bar"></span>分科作业打卡清单</h2><span class="sec-sub">勾选进度自动保存在当前手机/电脑浏览器</span></div>
+        <div class="hw-hero-bar">
+          <svg width="52" height="52" viewBox="0 0 44 44" style="transform:rotate(-90deg);flex-shrink:0;">
+            <circle cx="22" cy="22" r="18" fill="none" stroke="var(--line)" stroke-width="4.5"></circle>
+            <circle class="hw-svg-ring" cx="22" cy="22" r="18" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" style="transition:stroke-dashoffset 0.3s ease;"></circle>
+          </svg>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;margin-bottom:6px;">
+              <span class="prog-label">已完成 0 / ${digest.homework_items.length} 项作业</span>
+              <span class="prog-pct" style="color:var(--accent);">0%</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill"></div></div>
+          </div>
+        </div>
+        <div class="check-list">
+          ${digest.homework_items.map((hw, idx) => {
+            const cid = "hw_" + idx;
+            const checked = !!checkState[cid];
+            return `<label class="check-item ${checked ? "done" : ""}" data-cid="${cid}">
+              <input type="checkbox" ${checked ? "checked" : ""} />
+              <div class="check-content">
+                <div class="check-main"><span class="tag-mini">${esc(hw.subject || "综合")}</span>${esc(hw.task)}</div>
+                <div class="check-meta"><span>截止：<strong>${esc(hw.due || "今日")}</strong></span><span>发布：${esc(hw.speaker || "-")}</span>${hw.note ? `<span>备注：${esc(hw.note)}</span>` : ""}${eidsHtml(hw.evidence_ids)}</div>
+              </div>
+            </label>`;
+          }).join("")}
+        </div>
+      </section>`;
+    }
+    if ((digest.notices || []).length) {
+      ovHtml += `<section class="section">
+        <div class="sec-head"><h2><span class="sec-bar"></span>重要通知、需备物品与接龙</h2></div>
+        <div class="check-list">
+          ${digest.notices.map((nt, idx) => {
+            const cid = "nt_" + idx;
+            const checked = !!checkState[cid];
+            return `<label class="check-item ${checked ? "done" : ""}" data-cid="${cid}">
+              <input type="checkbox" ${checked ? "checked" : ""} />
+              <div class="check-content">
+                <div class="check-main"><span class="tag-mini">${esc(nt.category || "通知")}</span>${esc(nt.title)}</div>
+                <div class="check-meta"><span>${esc(nt.detail)}</span><span>截止：${esc(nt.deadline || "见通知")}</span>${eidsHtml(nt.evidence_ids)}</div>
+              </div>
+            </label>`;
+          }).join("")}
+        </div>
+      </section>`;
+    }
+  }
+
+  if ((digest.action_items || []).length) {
+    ovHtml += `<section class="section">
+      <div class="sec-head"><h2><span class="sec-bar"></span>行动待办清单</h2><span class="sec-sub">本地勾选记录进度</span></div>
+      <div class="check-list">
+        ${digest.action_items.map((act, idx) => {
+          const cid = "act_" + idx;
+          const checked = !!checkState[cid];
+          return `<label class="check-item ${checked ? "done" : ""}" data-cid="${cid}">
+            <input type="checkbox" ${checked ? "checked" : ""} />
+            <div class="check-content">
+              <div class="check-main"><span class="tag-mini">${esc(act.priority || "待办")}</span>${esc(act.owner ? act.owner + "：" : "")}${esc(act.task)}</div>
+              <div class="check-meta">${eidsHtml(act.evidence_ids)}</div>
+            </div>
+          </label>`;
+        }).join("")}
+      </div>
+    </section>`;
+  }
+
+  ov.innerHTML = ovHtml;
+
+  // Wire Interactive Storyline Tabs + hidden="until-found" beforematch sync (per modern-web-guidance)
+  const wxPanelsHost = document.getElementById("wxPanelsHost");
+  function activateStoryThread(idx) {
+    const targetIdx = Math.max(0, Math.min(chatThreadsList.length - 1, Number(idx) || 0));
+    document.querySelectorAll("#storyTabList .story-tab").forEach((btn, bIdx) => {
+      btn.setAttribute("aria-selected", bIdx === targetIdx ? "true" : "false");
+    });
+    if (wxPanelsHost) {
+      wxPanelsHost.querySelectorAll(".wx-panel").forEach((panel, pIdx) => {
+        if (pIdx === targetIdx) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.hidden = "until-found";
+        }
+      });
+    }
+    const th = chatThreadsList[targetIdx];
+    if (th) {
+      const hd = document.getElementById("wxWinHeading");
+      const bd = document.getElementById("wxWinBadge");
+      if (hd) hd.textContent = `${summary.group_name || "微信群聊"} · ${th.topic || "原话对话现场"}`;
+      if (bd) bd.textContent = th.badge || `${th.range_start}—${th.range_end}`;
+    }
+  }
+  window.__selectStoryThread = activateStoryThread;
+
+  const storyTabListEl = document.getElementById("storyTabList");
+  if (storyTabListEl) {
+    storyTabListEl.addEventListener("click", (e) => {
+      const tabBtn = e.target.closest(".story-tab");
+      if (!tabBtn) return;
+      const nextIdx = Number(tabBtn.getAttribute("data-story-idx") || 0);
+      if (!document.startViewTransition || motionPaused) {
+        activateStoryThread(nextIdx);
+      } else {
+        document.startViewTransition(() => activateStoryThread(nextIdx));
+      }
+    });
+    storyTabListEl.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const tabs = Array.from(storyTabListEl.querySelectorAll(".story-tab"));
+      const cur = tabs.indexOf(document.activeElement);
+      if (cur < 0) return;
+      e.preventDefault();
+      const next = (cur + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      tabs[next].focus();
+      activateStoryThread(next);
+    });
+  }
+  if (wxPanelsHost) {
+    wxPanelsHost.addEventListener("beforematch", (e) => {
+      const matchedPanel = e.target.closest(".wx-panel");
+      if (!matchedPanel) return;
+      const panels = Array.from(wxPanelsHost.querySelectorAll(".wx-panel"));
+      const matchedIdx = panels.indexOf(matchedPanel);
+      if (matchedIdx >= 0) activateStoryThread(matchedIdx);
+    });
+  }
+  const btnJumpAllRaw = document.getElementById("btnJumpAllRaw");
+  if (btnJumpAllRaw) {
+    btnJumpAllRaw.addEventListener("click", () => {
+      switchTab("raw");
+      document.getElementById("panel-raw")?.scrollIntoView({ behavior: motionPaused ? "auto" : "smooth", block: "start" });
+    });
+  }
+
+  function updateProgressBars() {
+    ov.querySelectorAll("[data-prog-group]").forEach(sec => {
+      const items = sec.querySelectorAll('input[type="checkbox"]');
+      const done = sec.querySelectorAll('input[type="checkbox"]:checked').length;
+      const ratio = items.length ? (done / items.length) : 0;
+      const lbl = sec.querySelector(".prog-label");
+      const pct = sec.querySelector(".prog-pct");
+      const fill = sec.querySelector(".prog-fill");
+      const svgRing = sec.querySelector(".hw-svg-ring");
+      if (lbl) lbl.textContent = `已完成 ${done} / ${items.length} 项作业`;
+      if (pct) pct.textContent = Math.round(ratio * 100) + "%";
+      if (fill) fill.style.width = (ratio * 100).toFixed(1) + "%";
+      if (svgRing) svgRing.style.strokeDashoffset = (113.1 * (1 - ratio)).toFixed(1);
+    });
+  }
+  updateProgressBars();
+
+  ov.addEventListener("change", (e) => {
+    if (e.target && e.target.type === "checkbox") {
+      const row = e.target.closest(".check-item");
+      if (row) {
+        const cid = row.getAttribute("data-cid");
+        row.classList.toggle("done", e.target.checked);
+        saveCheck(cid, e.target.checked);
+        updateProgressBars();
+      }
+    }
+  });
+  ov.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-copy-reply]");
+    if (btn) {
+      const target = document.getElementById(btn.getAttribute("data-copy-reply"));
+      if (target) copyText(target.textContent || "", "已复制建议回复，可直接粘贴发群");
+    }
+  });
+
+  // Resources Panel (Clean domain pills instead of raw placeholder URL strings)
+  const resPanel = document.getElementById("panel-resources");
+  const mediaFiles = summary.media_files || [];
+  const cats = ["全部", ...Array.from(new Set(resources.map(r => r.category || "网页链接")))];
+  let activeResCat = "全部";
+  function renderResources() {
+    const filtered = activeResCat === "全部" ? resources : resources.filter(r => (r.category || "网页链接") === activeResCat);
+    const mediaHtml = mediaFiles.length ? `<section class="section">
+      <div class="sec-head"><h2><span class="sec-bar"></span>压缩包内图片与附件清单</h2><span class="sec-sub">共 ${mediaFiles.length} 个附件</span></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>类型</th><th>文件名</th><th>大小</th><th>关联原话</th></tr></thead>
+        <tbody>${mediaFiles.slice(0, 60).map(mf => `
+          <tr>
+            <td><span class="tag-mini">${esc(mf.kind || "file")}</span></td>
+            <td><strong>${esc(mf.name)}</strong></td>
+            <td>${Math.max(1, Math.round((mf.size_bytes || 0) / 1024))} KB</td>
+            <td>${eidsHtml(mf.msg_ids || [])}</td>
+          </tr>
+        `).join("")}</tbody>
+      </table></div>
+    </section>` : "";
+    resPanel.innerHTML = `<div tabindex="-1" class="panel-heading-focus" id="focus-resources"></div>
+      <section class="section">
+      <div class="sec-head"><h2><span class="sec-bar"></span>文档与资源链接总表</h2><span class="sec-sub">脚本全量提取，不漏发在半夜的飞书资料与表单</span></div>
+      <div class="toolbar">
+        ${cats.map(c => `<button type="button" class="filter-chip ${c === activeResCat ? "on" : ""}" data-rcat="${esc(c)}">${esc(c)}</button>`).join("")}
+      </div>
+      ${filtered.length ? `<div class="tbl-wrap"><table>
+        <thead><tr><th>类别</th><th>资源名称 / 用途说明</th><th>分享人</th><th>原话出处</th><th>操作</th></tr></thead>
+        <tbody>${filtered.map((r, rIdx) => {
+          const href = safeUrl(r.url);
+          const dLabel = domainLabel(href);
+          return `
+          <tr>
+            <td><span class="tag-mini">${esc(r.category)}</span></td>
+            <td>
+              <strong>${esc(r.title)}</strong>
+              ${r.note ? `<div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">${esc(r.note)}</div>` : ""}
+              ${dLabel ? `<span class="domain-pill">${esc(dLabel)}</span>` : ""}
+            </td>
+            <td><strong>${esc(r.sender || "-")}</strong></td>
+            <td>${eidsHtml(r.evidence_ids)}</td>
+            <td style="white-space:nowrap;">
+              ${href ? `<button type="button" class="btn" data-copy-url="${esc(href)}">复制链接</button> <a class="btn primary" href="${esc(href)}" target="_blank" rel="noopener noreferrer">打开</a>` : "群内文件"}
+            </td>
+          </tr>`;
+        }).join("")}</tbody>
+      </table></div>` : '<p style="color:var(--ink-3);font-size:14px;">该分类下暂无链接记录。</p>'}
+    </section>${mediaHtml}`;
+  }
+  renderResources();
+  resPanel.addEventListener("click", (e) => {
+    const catBtn = e.target.closest("[data-rcat]");
+    if (catBtn) { activeResCat = catBtn.getAttribute("data-rcat"); renderResources(); return; }
+    const copyBtn = e.target.closest("[data-copy-url]");
+    if (copyBtn) copyText(copyBtn.getAttribute("data-copy-url"), "已复制资源链接");
+  });
+
+  // Raw Search Panel (Strip ugly raw URL tails when clean title hint already shown, while keeping full searchability)
+  const rawPanel = document.getElementById("panel-raw");
+  const allSpeakers = Array.from(new Set(messages.map(m => m.s))).sort((a, b) => a.localeCompare(b, "zh-CN"));
+  rawPanel.innerHTML = `<div tabindex="-1" class="panel-heading-focus" id="focus-raw"></div>
+    <section class="section">
+    <div class="sec-head"><h2><span class="sec-bar"></span>原消息离线检索台</h2><span class="sec-sub">支持关键词、发言人、含链接与去噪组合秒搜</span></div>
+    <div class="toolbar">
+      <input class="input" id="rawSearch" type="search" placeholder="输入关键词、编号如 M0093 或人名..." />
+      <select class="select" id="rawSpeaker"><option value="">全部发言人 (${allSpeakers.length})</option>${allSpeakers.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("")}</select>
+      <button type="button" class="filter-chip" id="fHideNoise">隐藏刷屏噪音</button>
+      <button type="button" class="filter-chip" id="fLink">只看含链接</button>
+      <button type="button" class="filter-chip" id="fQ">只看提问</button>
+      <button type="button" class="filter-chip" id="fMedia">图片/文件</button>
+      <button type="button" class="filter-chip" id="fNested">嵌套转发</button>
+    </div>
+    <div id="rawList"></div>
+    <div class="pager"><span id="rawCount"></span><div><button type="button" class="btn" id="rawPrev">上一页</button> <button type="button" class="btn" id="rawNext">下一页</button></div></div>
+  </section>`;
+
+  const rawState = { q: "", speaker: "", hideNoise: false, link: false, question: false, media: false, nested: false, page: 1, pageSize: 50 };
+  function formatMsgBody(c) {
+    return esc(String(c || "").replace(/https?:\/\/[^\s]+/g, (m) => `[已归档链接 · ${domainLabel(m)}]`));
+  }
+  function renderRaw() {
+    const kw = rawState.q.trim().toLowerCase();
+    const list = messages.filter(m => {
+      if (rawState.speaker && m.s !== rawState.speaker) return false;
+      if (rawState.hideNoise && m.n) return false;
+      if (rawState.link && !(m.u && m.u.length)) return false;
+      if (rawState.question && !m.q) return false;
+      if (rawState.media && !(m.a && m.a.length) && m.mt !== "image" && m.mt !== "file") return false;
+      if (rawState.nested && !(m.d > 0 || m.k === "nested_message")) return false;
+      if (kw) {
+        const hay = (m.id + " " + m.s + " " + m.c + " " + m.t).toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+    const totalPages = Math.max(1, Math.ceil(list.length / rawState.pageSize));
+    if (rawState.page > totalPages) rawState.page = totalPages;
+    const slice = list.slice((rawState.page - 1) * rawState.pageSize, rawState.page * rawState.pageSize);
+    document.getElementById("rawList").innerHTML = slice.length ? slice.map(m => `
+      <div class="msg-row ${m.d > 0 ? "nested" : ""}">
+        <div class="msg-id-col"><button type="button" class="eid-chip" data-eid="${esc(m.id)}">#${esc(m.id)}</button></div>
+        <div>
+          <div class="msg-head">
+            <span class="msg-sender">${esc(m.s)}</span>
+            <span class="msg-time">${esc(m.t)}</span>
+            ${m.d > 0 ? '<span class="tag-mini">嵌套卡片</span>' : ""}
+            ${(m.u && m.u.length) ? '<span class="tag-mini" style="background:var(--accent-2-soft);color:var(--accent-2);">含资源链接</span>' : ""}
+          </div>
+          <div class="msg-body">${formatMsgBody(m.c)}</div>
+        </div>
+      </div>
+    `).join("") : '<p style="padding:18px;color:var(--ink-3);">没有匹配的原消息。</p>';
+    document.getElementById("rawCount").textContent = `共匹配 ${list.length} 条 · 第 ${rawState.page} / ${totalPages} 页`;
+    document.getElementById("rawPrev").disabled = rawState.page <= 1;
+    document.getElementById("rawNext").disabled = rawState.page >= totalPages;
+  }
+  renderRaw();
+  let searchTimer = null;
+  document.getElementById("rawSearch").addEventListener("input", (e) => {
+    rawState.q = e.target.value; rawState.page = 1;
+    clearTimeout(searchTimer); searchTimer = setTimeout(renderRaw, 150);
+  });
+  document.getElementById("rawSpeaker").addEventListener("change", (e) => { rawState.speaker = e.target.value; rawState.page = 1; renderRaw(); });
+  [["fHideNoise", "hideNoise"], ["fLink", "link"], ["fQ", "question"], ["fMedia", "media"], ["fNested", "nested"]].forEach(([id, key]) => {
+    document.getElementById(id).addEventListener("click", (e) => {
+      rawState[key] = !rawState[key];
+      e.target.classList.toggle("on", rawState[key]);
+      rawState.page = 1;
+      renderRaw();
+    });
+  });
+  document.getElementById("rawPrev").addEventListener("click", () => { if (rawState.page > 1) { rawState.page--; renderRaw(); } });
+  document.getElementById("rawNext").addEventListener("click", () => { rawState.page++; renderRaw(); });
+
+  // Stats & Animated SVG Pulse Waveform Panel
+  const topSpk = summary.top_speakers || [];
+  const maxSpk = Math.max(1, ...topSpk.map(x => x.count));
+  const daily = summary.daily_counts || [];
+  const maxDay = Math.max(1, ...daily.map(x => x.count));
+
+  function buildWaveformSvg(days) {
+    if (!days.length) return "";
+    const W = 500, H = 170, padX = 36, padY = 26;
+    const pts = days.map((d, i) => {
+      const x = days.length === 1 ? W / 2 : padX + (i / (days.length - 1)) * (W - padX * 2);
+      const y = H - padY - (d.count / maxDay) * (H - padY * 2.1);
+      return { x, y, d };
+    });
+    let lineD = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const cx = ((pts[i].x + pts[i + 1].x) / 2).toFixed(1);
+      lineD += ` C ${cx} ${pts[i].y.toFixed(1)}, ${cx} ${pts[i + 1].y.toFixed(1)}, ${pts[i + 1].x.toFixed(1)} ${pts[i + 1].y.toFixed(1)}`;
+    }
+    const areaD = `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${H - padY} L ${pts[0].x.toFixed(1)} ${H - padY} Z`;
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+      <defs>
+        <linearGradient id="waveArea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--accent-2)" stop-opacity="0.42"/>
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      <path d="${areaD}" fill="url(#waveArea)"></path>
+      <path d="${lineD}" fill="none" stroke="var(--accent-2)" stroke-width="3" stroke-linecap="round"></path>
+      ${pts.map(p => `
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="var(--accent)" stroke="#fff" stroke-width="1.5"></circle>
+        <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">${p.d.count}</text>
+        <text x="${p.x.toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="var(--ink-3)" font-size="10.5">${esc(String(p.d.date || "").slice(5))}</text>
+      `).join("")}
+    </svg>`;
+  }
+
+  document.getElementById("panel-stats").innerHTML = `<div tabindex="-1" class="panel-heading-focus" id="focus-stats"></div>
+    <div class="chart-grid">
+    <section class="section">
+      <div class="sec-head"><h2><span class="sec-bar"></span>核心发言人排行</h2><span class="sec-sub">点击姓名直达其全部发言</span></div>
+      ${topSpk.map(x => `
+        <div class="bar-row">
+          <div class="bar-name" data-jump-speaker="${esc(x.speaker)}">${esc(x.speaker)}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(5, x.count / maxSpk * 100).toFixed(1)}%"></div></div>
+          <div class="bar-num">${x.count}</div>
+        </div>
+      `).join("")}
+    </section>
+    <section class="section">
+      <div class="sec-head"><h2><span class="sec-bar"></span>SVG 群聊活跃度脉冲波谱</h2><span class="sec-sub">共 ${daily.length} 个活跃日期</span></div>
+      ${buildWaveformSvg(daily)}
+      <div style="margin-top:12px;">
+        ${daily.map(x => `
+          <div class="bar-row">
+            <div class="bar-name" style="cursor:default;">${esc(x.date)}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(5, x.count / maxDay * 100).toFixed(1)}%;background:linear-gradient(90deg,var(--accent-3),var(--accent));"></div></div>
+            <div class="bar-num">${x.count}</div>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+  </div>`;
+
+  // Tab Switching with Same-Document View Transitions + Accessibility Focus Routing
+  function applyTabDOM(name) {
+    document.querySelectorAll(".tab").forEach(t => {
+      const active = t.getAttribute("data-tab") === name;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+  }
+
+  function switchTab(name) {
+    const focusTargetId = "focus-" + name;
+    if (!document.startViewTransition || motionPaused) {
+      applyTabDOM(name);
+      document.getElementById(focusTargetId)?.focus({ preventScroll: true });
+      return;
+    }
+    const transition = document.startViewTransition(() => applyTabDOM(name));
+    transition.finished.finally(() => {
+      document.getElementById(focusTargetId)?.focus({ preventScroll: true });
+    });
+  }
+
+  document.getElementById("tabBar").addEventListener("click", (e) => {
+    const t = e.target.closest(".tab");
+    if (t) switchTab(t.getAttribute("data-tab"));
+  });
+  document.getElementById("panel-stats").addEventListener("click", (e) => {
+    const sp = e.target.closest("[data-jump-speaker]");
+    if (sp) {
+      const name = sp.getAttribute("data-jump-speaker");
+      rawState.speaker = name; rawState.page = 1;
+      document.getElementById("rawSpeaker").value = name;
+      renderRaw();
+      switchTab("raw");
+    }
+  });
+
+  // Top-Layer <dialog> Evidence Context Drawer (compliant with animate-to-from-top-layer)
+  const dialog = document.getElementById("evidenceDialog");
+  let supportsDisplayTransition;
+  function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) return false;
+    const probe = document.createElement("div");
+    probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = "none";
+    supportsDisplayTransition = getComputedStyle(probe).display === "block";
+    probe.remove();
+    return supportsDisplayTransition;
+  }
+  function supportsTopLayerExit() {
+    return window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay();
+  }
+  async function closeEvidence() {
+    if (!dialog.open) return;
+    if (!supportsTopLayerExit()) {
+      dialog.setAttribute("data-closing", "");
+      const animations = dialog.getAnimations({ subtree: true });
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map(a => a.finished)),
+          new Promise(r => setTimeout(r, 320)),
+        ]);
+      }
+      if (!dialog.hasAttribute("data-closing")) return;
+      dialog.removeAttribute("data-closing");
+    }
+    dialog.close();
+  }
+
+  function openEvidence(eid) {
+    const idx = msgIdxById.get(eid);
+    if (idx === undefined) { showToast("未找到编号 " + eid); return; }
+    const start = Math.max(0, idx - 3);
+    const end = Math.min(messages.length - 1, idx + 3);
+    const slice = messages.slice(start, end + 1);
+    document.getElementById("drawerTitle").textContent = `原话核验 · #${eid}（前后各 3 条上下文）`;
+    document.getElementById("drawerBody").innerHTML = slice.map(m => {
+      const isTarget = m.id === eid;
+      return `<div class="ctx-msg ${isTarget ? "target" : ""}">
+        ${isTarget ? '<span class="ctx-badge">★ 被引用原话（已过门禁逐字校验）</span>' : ""}
+        <div class="msg-head">
+          <span class="msg-id-col">#${esc(m.id)}</span>
+          <span class="msg-sender">${esc(m.s)}</span>
+          <span class="msg-time">${esc(m.t)}</span>
+        </div>
+        <div class="msg-body">${formatMsgBody(m.c)}</div>
+      </div>`;
+    }).join("");
+    dialog.removeAttribute("data-closing");
+    if (!dialog.open) dialog.showModal();
+  }
+
+  window.__openEvidence = openEvidence;
+
+  document.body.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-eid]");
+    if (chip) {
+      e.preventDefault();
+      e.stopPropagation();
+      openEvidence(chip.getAttribute("data-eid"));
+    }
+  });
+  document.getElementById("btnCloseDrawer").addEventListener("click", closeEvidence);
+  dialog.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    closeEvidence();
+  });
+  dialog.addEventListener("click", (e) => {
+    const rect = dialog.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+      closeEvidence();
+    }
+  });
+
+  // =========================================================================
+  // REAL THREE.JS 3D INTERACTIVE HOLOGRAPHIC GALAXY & DE-NOISING VORTEX STAGE
+  // =========================================================================
+  (function initThreeStage() {
+    const wrap = document.getElementById("prism3dWrap");
+    const canvas = document.getElementById("prism3dCanvas");
+    const tip = document.getElementById("stage3dTip");
+    if (!wrap || !canvas || typeof THREE === "undefined") {
+      if (wrap) wrap.style.display = "none";
+      return;
+    }
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    } catch {
+      wrap.style.display = "none";
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(44, 16 / 9, 0.1, 400);
+    let camTheta = 0.48, camPhi = 1.12, camRadius = 32;
+    let targetTheta = 0.48, targetPhi = 1.12, targetRadius = 32;
+
+    // Lights
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.85));
+    const pLight1 = new THREE.PointLight(0x10b981, 2.4, 90);
+    pLight1.position.set(14, 16, 16);
+    scene.add(pLight1);
+    const pLight2 = new THREE.PointLight(0x38bdf8, 2.2, 90);
+    pLight2.position.set(-16, -10, 14);
+    scene.add(pLight2);
+    const pLight3 = new THREE.PointLight(0xf59e0b, 1.6, 70);
+    pLight3.position.set(0, 18, -14);
+    scene.add(pLight3);
+
+    // Helper: soft radial glow sprite texture
+    function makeGlowTex(hexStr) {
+      const c = document.createElement("canvas");
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext("2d");
+      const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(0.28, hexStr);
+      g.addColorStop(0.68, hexStr + "33");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 128);
+      const tex = new THREE.CanvasTexture(c);
+      return tex;
+    }
+
+    // Helper: crisp HiDPI floating label pill sprite (supports concrete quote snippets!)
+    function makeLabelSprite(text, subText, borderHex, scaleW) {
+      const c = document.createElement("canvas");
+      c.width = 440; c.height = 104;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "rgba(7, 13, 28, 0.88)";
+      const r = 22;
+      ctx.beginPath();
+      ctx.moveTo(14 + r, 12);
+      ctx.lineTo(426 - r, 12);
+      ctx.quadraticCurveTo(426, 12, 426, 12 + r);
+      ctx.lineTo(426, 92 - r);
+      ctx.quadraticCurveTo(426, 92, 426 - r, 92);
+      ctx.lineTo(14 + r, 92);
+      ctx.quadraticCurveTo(14, 92, 14, 92 - r);
+      ctx.lineTo(14, 12 + r);
+      ctx.quadraticCurveTo(14, 12, 14 + r, 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = borderHex || "#38bdf8";
+      ctx.stroke();
+
+      ctx.font = "bold 25px 'PingFang SC','Microsoft YaHei',sans-serif";
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.fillText(String(text).slice(0, 16), 220, subText ? 47 : 58);
+      if (subText) {
+        ctx.font = "600 19px 'PingFang SC','Microsoft YaHei',monospace";
+        ctx.fillStyle = borderHex || "#38bdf8";
+        ctx.fillText(String(subText).slice(0, 20), 220, 75);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+      const sp = new THREE.Sprite(mat);
+      const w = scaleW || 4.8;
+      sp.scale.set(w, w * (104 / 440), 1);
+      return sp;
+    }
+
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    // Central Super-Card Holographic Core + Gyroscope Rings
+    const coreColor = mode === "parent" ? 0xf97316 : (mode === "client" ? 0x3b82f6 : 0x10b981);
+    const coreHex = mode === "parent" ? "#fb923c" : (mode === "client" ? "#60a5fa" : "#34d399");
+    const coreMesh = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.95, 1),
+      new THREE.MeshPhongMaterial({ color: coreColor, emissive: coreColor, emissiveIntensity: 0.45, shininess: 90, flatShading: true })
+    );
+    const coreWire = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(2.35, 1),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.42 })
+    );
+    rootGroup.add(coreMesh, coreWire);
+
+    const coreGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeGlowTex(coreHex), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    coreGlow.scale.set(8.5, 8.5, 1);
+    rootGroup.add(coreGlow);
+
+    const gyro1 = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.045, 12, 84), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 }));
+    const gyro2 = new THREE.Mesh(new THREE.TorusGeometry(4.1, 0.035, 12, 84), new THREE.MeshBasicMaterial({ color: coreColor, transparent: true, opacity: 0.45 }));
+    gyro1.rotation.x = Math.PI / 2.6;
+    gyro2.rotation.y = Math.PI / 3.1;
+    rootGroup.add(gyro1, gyro2);
+
+    const coreLabel = makeLabelSprite(
+      (summary.group_name || "群聊核心").slice(0, 10),
+      `${stats.total_messages || messages.length} 条 · 已核验`,
+      coreHex,
+      5.2
+    );
+    coreLabel.position.set(0, 3.15, 0);
+    rootGroup.add(coreLabel);
+
+    // Build Speaker Planets (up to 12)
+    const speakersData = (summary.top_speakers || []).slice(0, 12);
+    const palette = [
+      [0x10b981, "#34d399"], [0x38bdf8, "#38bdf8"], [0xf59e0b, "#fbbf24"],
+      [0x8b5cf6, "#a78bfa"], [0xf43f5e, "#fb7185"], [0x14b8a6, "#2dd4bf"],
+    ];
+    const interactiveMeshes = [];
+    const speakerNodes = [];
+    const maxCnt = Math.max(1, ...speakersData.map(s => s.count || 1));
+
+    // Find first substantive message per speaker for click jump
+    const firstMsgBySpeaker = new Map();
+    messages.forEach(m => {
+      if (!m.n && !firstMsgBySpeaker.has(m.s)) firstMsgBySpeaker.set(m.s, m);
+    });
+
+    speakersData.forEach((sp, idx) => {
+      const [colInt, colHex] = palette[idx % palette.length];
+      const ratio = (sp.count || 1) / maxCnt;
+      const radius = 0.58 + ratio * 0.56;
+      const angle = (idx / Math.max(1, speakersData.length)) * Math.PI * 2;
+      const orbitR = 7.4 + (idx % 3) * 2.15;
+      const galPos = new THREE.Vector3(
+        Math.cos(angle) * orbitR,
+        Math.sin(angle * 2.0) * 2.3,
+        Math.sin(angle) * orbitR
+      );
+      // Vortex position (right signal cluster)
+      const vorPos = new THREE.Vector3(
+        7.5 + (idx % 3) * 2.4,
+        ((idx / Math.max(1, speakersData.length)) - 0.5) * 10.5,
+        (idx % 2 === 0 ? 1 : -1) * (1.5 + (idx % 4))
+      );
+      // Helix position (rising DNA spiral)
+      const hAngle = idx * 0.78;
+      const helPos = new THREE.Vector3(
+        Math.cos(hAngle) * 7.2,
+        -6.5 + (idx / Math.max(1, speakersData.length - 1)) * 13.0,
+        Math.sin(hAngle) * 7.2
+      );
+
+      const holder = new THREE.Group();
+      holder.position.copy(galPos);
+
+      const sphere = new THREE.Mesh(
+        new THREE.SphereGeometry(radius, 24, 24),
+        new THREE.MeshPhongMaterial({ color: colInt, emissive: colInt, emissiveIntensity: 0.35, shininess: 100 })
+      );
+      const sampleMsg = firstMsgBySpeaker.get(sp.speaker) || messages[0] || {};
+      sphere.userData = {
+        kind: "speaker",
+        title: `${sp.speaker} · 发言 ${sp.count} 条`,
+        detail: sampleMsg.c ? String(sampleMsg.c).slice(0, 56) : "点击查看原话上下文",
+        eid: sampleMsg.id || "",
+      };
+      interactiveMeshes.push(sphere);
+      holder.add(sphere);
+
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeGlowTex(colHex), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+      halo.scale.set(radius * 4.4, radius * 4.4, 1);
+      holder.add(halo);
+
+      const lbl = makeLabelSprite(sp.speaker, `${sp.count} 条消息`, colHex, 3.85);
+      lbl.position.set(0, radius + 0.95, 0);
+      holder.add(lbl);
+
+      rootGroup.add(holder);
+      speakerNodes.push({ sp: sp.speaker, holder, galPos, vorPos, helPos, colInt, colHex, idx });
+    });
+
+    // Collect key #Mxxxx Evidence Crystals from digest
+    const crystalItems = [];
+    const seenEid = new Set();
+    function collectCrystals(arr, labelFn) {
+      (arr || []).forEach(it => {
+        const eid = (it.evidence_ids || [])[0];
+        if (eid && !seenEid.has(eid) && msgIdxById.has(eid) && crystalItems.length < 10) {
+          seenEid.add(eid);
+          const m = messages[msgIdxById.get(eid)];
+          crystalItems.push({ eid, label: labelFn(it), sender: m.s, preview: m.c });
+        }
+      });
+    }
+    collectCrystals(digest.key_numbers, x => `${x.value} ${x.label}`);
+    collectCrystals(digest.highlights, x => x.title);
+    collectCrystals(digest.scope_audit, x => `${x.verdict}·${x.item}`);
+    collectCrystals(digest.homework_items, x => `${x.subject}·${x.task}`);
+    collectCrystals(digest.topic_map, x => x.title);
+
+    const spkNodeMap = new Map(speakerNodes.map(n => [n.sp, n]));
+    const crystalNodes = [];
+    crystalItems.forEach((cr, i) => {
+      const parentSpk = spkNodeMap.get(cr.sender) || speakerNodes[i % Math.max(1, speakerNodes.length)];
+      const base = parentSpk ? parentSpk.galPos : new THREE.Vector3(5, 2, 5);
+      const subAng = i * 1.35;
+      const galPos = new THREE.Vector3(
+        base.x + Math.cos(subAng) * 2.1,
+        base.y + 1.35 + (i % 2) * 0.7,
+        base.z + Math.sin(subAng) * 2.1
+      );
+      const vorPos = new THREE.Vector3(11.8, -5.5 + i * 1.25, (i % 2 === 0 ? 2.2 : -2.2));
+      const helPos = new THREE.Vector3(
+        Math.cos(i * 0.9 + 0.5) * 9.6,
+        -5.8 + (i / Math.max(1, crystalItems.length - 1)) * 11.6,
+        Math.sin(i * 0.9 + 0.5) * 9.6
+      );
+
+      const group = new THREE.Group();
+      group.position.copy(galPos);
+      const gem = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.48, 0),
+        new THREE.MeshPhongMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.55, shininess: 120, flatShading: true })
+      );
+      gem.userData = {
+        kind: "crystal",
+        title: `#${cr.eid} · ${cr.sender}`,
+        detail: String(cr.preview || cr.label).slice(0, 68),
+        eid: cr.eid,
+      };
+      interactiveMeshes.push(gem);
+      group.add(gem);
+
+      const cleanPreview = String(cr.preview || cr.label).replace(/https?:\/\/[^\s]+/g, "").replace(/\s+/g, " ").trim();
+      const lbl = makeLabelSprite(`#${cr.eid} ${cr.sender.slice(0, 4)}`, `「${cleanPreview.slice(0, 11)}…」`, "#fbbf24", 4.15);
+      lbl.position.set(0, 1.02, 0);
+      group.add(lbl);
+
+      rootGroup.add(group);
+      crystalNodes.push({ group, gem, galPos, vorPos, helPos });
+    });
+
+    // Live Verbatim Quote Ticker inside 3D Stage (pausable via #btnToggleMotion, WCAG 2.2.2 compliant)
+    const tickerWrap = document.getElementById("stageTicker");
+    const tickerBtn = document.getElementById("tickerQuoteBtn");
+    const tickerIdxEl = document.getElementById("tickerIdx");
+    if (tickerWrap && tickerBtn && crystalItems.length) {
+      let tkCursor = 0;
+      tickerWrap.style.display = "flex";
+      function renderTickerItem() {
+        const item = crystalItems[tkCursor % crystalItems.length];
+        const m = messages[msgIdxById.get(item.eid)] || {};
+        const snippet = String(m.c || item.preview || "").replace(/https?:\/\/[^\s]+/g, "[链接]").replace(/\s+/g, " ").trim();
+        tickerIdxEl.textContent = `${(tkCursor % crystalItems.length) + 1}/${crystalItems.length}`;
+        tickerBtn.setAttribute("data-eid", item.eid);
+        tickerBtn.innerHTML = `<span class="tk-id">#${esc(item.eid)}</span><span class="tk-spk">${esc(item.sender)}：</span>「${esc(snippet.slice(0, 62))}${snippet.length > 62 ? "…" : ""}」`;
+      }
+      renderTickerItem();
+      document.getElementById("tickerPrev")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        tkCursor = (tkCursor - 1 + crystalItems.length) % crystalItems.length;
+        renderTickerItem();
+      });
+      document.getElementById("tickerNext")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        tkCursor = (tkCursor + 1) % crystalItems.length;
+        renderTickerItem();
+      });
+      setInterval(() => {
+        if (!motionPaused && !document.hidden) {
+          tkCursor = (tkCursor + 1) % crystalItems.length;
+          renderTickerItem();
+        }
+      }, 3200);
+    }
+
+    // Curved 3D Photon Bridges + Traveling Energy Packets
+    const arcGroup = new THREE.Group();
+    rootGroup.add(arcGroup);
+    const photonPackets = [];
+
+    speakerNodes.forEach((sn, i) => {
+      // Connect core -> speaker + neighbor arcs
+      const targets = [new THREE.Vector3(0, 0, 0)];
+      if (speakerNodes.length > 2) {
+        targets.push(speakerNodes[(i + 1) % speakerNodes.length].galPos);
+      }
+      targets.forEach((tgt, ti) => {
+        const mid = sn.galPos.clone().add(tgt).multiplyScalar(0.5);
+        mid.y += ti === 0 ? 2.4 : 1.6;
+        const curve = new THREE.QuadraticBezierCurve3(tgt.clone(), mid, sn.galPos.clone());
+        const pts = curve.getPoints(32);
+        const geo = new THREE.BufferGeometry().setFromPoints(pts);
+        const line = new THREE.Line(
+          geo,
+          new THREE.LineBasicMaterial({ color: ti === 0 ? 0x38bdf8 : 0x10b981, transparent: true, opacity: ti === 0 ? 0.34 : 0.22 })
+        );
+        arcGroup.add(line);
+
+        const orb = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: makeGlowTex(ti === 0 ? "#38bdf8" : "#34d399"),
+          transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+        }));
+        orb.scale.set(0.62, 0.62, 1);
+        arcGroup.add(orb);
+        photonPackets.push({ curve, orb, speed: 0.22 + (i % 5) * 0.05, phase: (i * 0.17 + ti * 0.4) % 1 });
+      });
+    });
+
+    // Outer Stardust Belt (Noise Particles + Signal Particles for 3D Vortex Morph)
+    const PARTICLE_COUNT = Math.min(480, Math.max(180, messages.length));
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(PARTICLE_COUNT * 3);
+    const pCol = new Float32Array(PARTICLE_COUNT * 3);
+    const pMeta = [];
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const isNoise = i < Math.round(PARTICLE_COUNT * (noisePct > 0 ? noisePct / 100 : 0.35));
+      const a = (i / PARTICLE_COUNT) * Math.PI * 2 * 3.0;
+      const r = isNoise ? (12.8 + (i % 7) * 0.58) : (4.5 + (i % 6) * 0.9);
+      const gx = Math.cos(a) * r;
+      const gy = ((i % 11) - 5) * (isNoise ? 0.42 : 0.35);
+      const gz = Math.sin(a) * r;
+
+      // Vortex coordinates: left input (-13) -> center gate (0) -> noise drops (-6Y) / signal rises (+10X)
+      const vx = isNoise ? (-12 + (i % 20) * 0.62) : (-12 + (i % 28) * 0.82);
+      const vy = isNoise ? (-1.5 - Math.max(0, (vx + 2)) * 0.55 + (i % 5) * 0.25) : (Math.sin(i) * 2.2);
+      const vz = ((i % 9) - 4) * 0.65;
+
+      pPos[i * 3] = gx; pPos[i * 3 + 1] = gy; pPos[i * 3 + 2] = gz;
+      const c = isNoise ? new THREE.Color(0xf59e0b) : new THREE.Color(0x38bdf8);
+      pCol[i * 3] = c.r; pCol[i * 3 + 1] = c.g; pCol[i * 3 + 2] = c.b;
+      pMeta.push({ isNoise, gx, gy, gz, vx, vy, vz });
+    }
+    pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+    pGeo.setAttribute("color", new THREE.BufferAttribute(pCol, 3));
+    const dustMat = new THREE.PointsMaterial({
+      size: 0.34, vertexColors: true, transparent: true, opacity: 0.78,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    });
+    const dustPoints = new THREE.Points(pGeo, dustMat);
+    rootGroup.add(dustPoints);
+
+    // View mode & Denoise state
+    let view3d = "galaxy";
+    let denoiseCollapsed = false;
+
+    document.querySelectorAll("[data-3d-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        view3d = btn.getAttribute("data-3d-view");
+        document.querySelectorAll("[data-3d-view]").forEach(b => b.classList.toggle("active", b === btn));
+        arcGroup.visible = view3d === "galaxy";
+        const titles = {
+          galaxy: "群聊三维人物引力网与 #M 原话星体",
+          vortex: "多层合并卡片解包与刷屏粒子分流场",
+          helix: "多日核心事件三维时间螺旋轴",
+        };
+        document.getElementById("stage3dHeading").textContent = titles[view3d] || titles.galaxy;
+      });
+    });
+
+    const btnDenoise = document.getElementById("btnDenoise3d");
+    btnDenoise.addEventListener("click", () => {
+      denoiseCollapsed = !denoiseCollapsed;
+      btnDenoise.classList.toggle("denoise-on", denoiseCollapsed);
+      btnDenoise.textContent = denoiseCollapsed ? "✨ 已净空刷屏尘埃" : "⚡ 坍缩刷屏噪音";
+    });
+
+    const btnExpand = document.getElementById("btnExpand3d");
+    btnExpand.addEventListener("click", () => {
+      const exp = wrap.classList.toggle("expanded");
+      btnExpand.textContent = exp ? "🗕 收起" : "⛶ 展开";
+      setTimeout(resize3d, 340);
+    });
+
+    function resize3d() {
+      const w = wrap.clientWidth || 960;
+      const h = wrap.clientHeight || 410;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+    resize3d();
+    window.addEventListener("resize", resize3d);
+
+    // Pointer Orbit + Raycaster Hover/Click
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2(-9, -9);
+    let isDragging = false, downX = 0, downY = 0, movedDist = 0;
+
+    canvas.addEventListener("pointerdown", (e) => {
+      isDragging = true; movedDist = 0;
+      downX = e.clientX; downY = e.clientY;
+      canvas.setPointerCapture?.(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      if (isDragging) {
+        const dx = e.clientX - downX;
+        const dy = e.clientY - downY;
+        movedDist += Math.abs(dx) + Math.abs(dy);
+        targetTheta -= dx * 0.0075;
+        targetPhi = Math.max(0.38, Math.min(2.45, targetPhi - dy * 0.0065));
+        downX = e.clientX; downY = e.clientY;
+        tip.classList.remove("show");
+        return;
+      }
+
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactiveMeshes, false);
+      if (hits.length > 0) {
+        const ud = hits[0].object.userData || {};
+        canvas.style.cursor = "pointer";
+        tip.innerHTML = `<div style="font-weight:800;color:#38bdf8;margin-bottom:2px;">${esc(ud.title)}</div><div style="color:#e2e8f0;">${esc(ud.detail)}</div><div style="font-size:11px;color:#34d399;margin-top:4px;">点击打开原话前后文 ➔</div>`;
+        const lx = Math.min(rect.width - 260, Math.max(12, e.clientX - rect.left + 14));
+        const ly = Math.min(rect.height - 90, Math.max(12, e.clientY - rect.top - 18));
+        tip.style.left = lx + "px";
+        tip.style.top = ly + "px";
+        tip.classList.add("show");
+      } else {
+        canvas.style.cursor = "grab";
+        tip.classList.remove("show");
+      }
+    });
+    canvas.addEventListener("pointerup", (e) => {
+      isDragging = false;
+      if (movedDist < 6) {
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(interactiveMeshes, false);
+        if (hits.length > 0 && hits[0].object.userData?.eid) {
+          openEvidence(hits[0].object.userData.eid);
+        }
+      }
+    });
+    canvas.addEventListener("pointerleave", () => { isDragging = false; tip.classList.remove("show"); });
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      targetRadius = Math.max(16, Math.min(52, targetRadius + e.deltaY * 0.02));
+    }, { passive: false });
+
+    // Animation Loop
+    let clockStart = performance.now();
+    function animate3d(now) {
+      const elapsed = (now - clockStart) / 1000;
+      if (!motionPaused && !isDragging) {
+        targetTheta += 0.0022;
+      }
+      camTheta += (targetTheta - camTheta) * 0.09;
+      camPhi += (targetPhi - camPhi) * 0.09;
+      camRadius += (targetRadius - camRadius) * 0.09;
+
+      camera.position.x = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+      camera.position.y = camRadius * Math.cos(camPhi);
+      camera.position.z = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+      camera.lookAt(0, 0, 0);
+
+      if (!motionPaused) {
+        coreMesh.rotation.y = elapsed * 0.45;
+        coreWire.rotation.y = -elapsed * 0.3;
+        gyro1.rotation.z = elapsed * 0.5;
+        gyro2.rotation.x = elapsed * 0.38;
+
+        photonPackets.forEach(pk => {
+          const u = ((elapsed * pk.speed) + pk.phase) % 1;
+          pk.orb.position.copy(pk.curve.getPoint(u));
+        });
+      }
+
+      // Smoothly lerp speaker & crystal targets across Galaxy / Vortex / Helix
+      speakerNodes.forEach(sn => {
+        const dest = view3d === "vortex" ? sn.vorPos : (view3d === "helix" ? sn.helPos : sn.galPos);
+        sn.holder.position.lerp(dest, 0.075);
+      });
+      crystalNodes.forEach((cn, idx) => {
+        const dest = view3d === "vortex" ? cn.vorPos : (view3d === "helix" ? cn.helPos : cn.galPos);
+        cn.group.position.lerp(dest, 0.075);
+        if (!motionPaused) {
+          cn.gem.rotation.y = elapsed * 1.4 + idx;
+          cn.gem.position.y = Math.sin(elapsed * 2.2 + idx) * 0.14;
+        }
+      });
+
+      // Update dust particles (Denoise collapse + Vortex flow)
+      const posAttr = pGeo.getAttribute("position");
+      const arr = posAttr.array;
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const m = pMeta[i];
+        let tx, ty, tz;
+        if (view3d === "vortex") {
+          const shift = motionPaused ? 0 : ((elapsed * 3.6 + i * 0.3) % 24) - 12;
+          tx = shift;
+          ty = m.isNoise && shift > 0 ? (-shift * 0.48 - 1.2) : Math.sin(shift * 0.4 + i) * 1.6;
+          tz = m.vz;
+          if (denoiseCollapsed && m.isNoise) { tx = 0; ty = -18; tz = 0; }
+        } else {
+          const scale = (denoiseCollapsed && m.isNoise) ? 0.04 : 1.0;
+          tx = m.gx * scale;
+          ty = (denoiseCollapsed && m.isNoise) ? -14 : m.gy;
+          tz = m.gz * scale;
+        }
+        arr[i * 3] += (tx - arr[i * 3]) * 0.08;
+        arr[i * 3 + 1] += (ty - arr[i * 3 + 1]) * 0.08;
+        arr[i * 3 + 2] += (tz - arr[i * 3 + 2]) * 0.08;
+      }
+      posAttr.needsUpdate = true;
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate3d);
+    }
+    requestAnimationFrame(animate3d);
+
+    // Expose programmatic hook for GIF choreography
+    window.__prism3d = {
+      setView(v) { document.querySelector(`[data-3d-view="${v}"]`)?.click(); },
+      toggleDenoise() { btnDenoise.click(); },
+      orbit(dt, dp) { targetTheta += dt; targetPhi = Math.max(0.45, Math.min(2.3, targetPhi + (dp || 0))); },
+    };
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChatDigest Structured Digest Schema v2.0",
+  "type": "object",
+  "required": ["mode", "title", "executive_summary", "highlights"],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": ["camp", "client", "parent"],
+      "description": "camp=训练营/社群干货与商业情报, client=客户/项目需求与承诺核查, parent=家长群作业与通知台账"
+    },
+    "title": { "type": "string", "minLength": 2 },
+    "executive_summary": { "type": "string" },
+    "topic_overview": {
+      "type": "array",
+      "description": "全群内容脉络全景（大致聊了什么：按讨论占比拆出 3-5 个核心话题板块与共识）",
+      "items": {
+        "type": "object",
+        "required": ["title", "share_pct", "summary", "evidence_ids"],
+        "properties": {
+          "title": { "type": "string" },
+          "share_pct": { "type": "number" },
+          "msg_span": { "type": "string" },
+          "accent": { "type": "string", "enum": ["emerald", "cyan", "amber", "violet", "rose"] },
+          "summary": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "chat_threads": {
+      "type": "array",
+      "description": "原汁原味微信群聊对话现场切片（具体聊了什么：直接按 range_start..range_end 提取真实多轮对话并自动折叠中间刷屏）",
+      "items": {
+        "type": "object",
+        "required": ["topic", "range_start", "range_end", "evidence_ids"],
+        "properties": {
+          "topic": { "type": "string" },
+          "badge": { "type": "string" },
+          "context_note": { "type": "string" },
+          "range_start": { "type": "string" },
+          "range_end": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "key_numbers": {
+      "type": "array",
+      "description": "关键数字速览卡（如门槛、价格、变现规模、工期、积分、截止时间）",
+      "items": {
+        "type": "object",
+        "required": ["value", "label", "evidence_ids"],
+        "properties": {
+          "value": { "type": "string" },
+          "label": { "type": "string" },
+          "note": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "key_people": {
+      "type": "array",
+      "description": "重点人物·核心分享与实战战绩卡（三列卡片，融合行业社群人物提纯）",
+      "items": {
+        "type": "object",
+        "required": ["speaker", "role", "points", "evidence_ids"],
+        "properties": {
+          "speaker": { "type": "string" },
+          "role": { "type": "string" },
+          "accent": { "type": "string", "enum": ["emerald", "cyan", "amber", "violet", "rose"] },
+          "points": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "topic_map": {
+      "type": "array",
+      "description": "重点玩法/专题项目风口地图（左彩边双列卡片 + 底部指标胶囊）",
+      "items": {
+        "type": "object",
+        "required": ["title", "summary", "evidence_ids"],
+        "properties": {
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "summary": { "type": "string" },
+          "metric_pill": { "type": "string" },
+          "accent": { "type": "string", "enum": ["cyan", "emerald", "amber", "violet", "rose"] },
+          "speaker": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "opportunity_signals": {
+      "type": "array",
+      "description": "值得跟进的需求痛点与机会信号雷达（痛点原话 -> 可执行行动/产品机会）",
+      "items": {
+        "type": "object",
+        "required": ["category", "signal", "action", "evidence_ids"],
+        "properties": {
+          "category": { "type": "string" },
+          "signal": { "type": "string" },
+          "action": { "type": "string" },
+          "speaker": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "description": "核心事件时间线（按时间顺序串起关键拐点）",
+      "items": {
+        "type": "object",
+        "required": ["time", "title", "detail", "evidence_ids"],
+        "properties": {
+          "time": { "type": "string" },
+          "title": { "type": "string" },
+          "detail": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "detail", "evidence_ids"],
+        "properties": {
+          "title": { "type": "string" },
+          "detail": { "type": "string" },
+          "speaker": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "qa_items": {
+      "type": "array",
+      "description": "mode=camp 高频答疑精华",
+      "items": {
+        "type": "object",
+        "required": ["question", "answer", "evidence_ids"],
+        "properties": {
+          "category": { "type": "string" },
+          "question": { "type": "string" },
+          "answer": { "type": "string" },
+          "responder": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "playbooks": {
+      "type": "array",
+      "description": "mode=camp 可直接照做的经验与方法",
+      "items": {
+        "type": "object",
+        "required": ["title", "steps", "evidence_ids"],
+        "properties": {
+          "title": { "type": "string" },
+          "speaker": { "type": "string" },
+          "steps": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "description": "mode=camp 未解决或待跟进的提问",
+      "items": {
+        "type": "object",
+        "required": ["question", "evidence_ids"],
+        "properties": {
+          "question": { "type": "string" },
+          "asker": { "type": "string" },
+          "status": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "scope_audit": {
+      "type": "array",
+      "description": "mode=client 合同内应做 vs 口头新增超纲核对",
+      "items": {
+        "type": "object",
+        "required": ["verdict", "item", "basis", "verbatim_quote", "evidence_ids"],
+        "properties": {
+          "verdict": { "type": "string", "enum": ["合同内应做", "口头新增超纲", "存在歧义待确认"] },
+          "item": { "type": "string" },
+          "basis": { "type": "string" },
+          "reason": { "type": "string" },
+          "hidden_risk": { "type": "string" },
+          "speaker": { "type": "string" },
+          "verbatim_quote": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "commitments": {
+      "type": "array",
+      "description": "mode=client 承诺兑现与未回复事项追踪",
+      "items": {
+        "type": "object",
+        "required": ["status", "owner", "content", "evidence_ids"],
+        "properties": {
+          "status": { "type": "string" },
+          "owner": { "type": "string" },
+          "content": { "type": "string" },
+          "deadline": { "type": "string" },
+          "verbatim_quote": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "risk_breakpoints": {
+      "type": "array",
+      "description": "mode=client 客户态度降温或风险断点",
+      "items": {
+        "type": "object",
+        "required": ["stage", "speaker", "verbatim_quote", "diagnosis", "evidence_ids"],
+        "properties": {
+          "stage": { "type": "string" },
+          "speaker": { "type": "string" },
+          "verbatim_quote": { "type": "string" },
+          "diagnosis": { "type": "string" },
+          "suggested_reply": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "role_matrix": {
+      "type": "array",
+      "description": "mode=client 成员分工表",
+      "items": {
+        "type": "object",
+        "required": ["owner", "responsibilities", "evidence_ids"],
+        "properties": {
+          "owner": { "type": "string" },
+          "role": { "type": "string" },
+          "responsibilities": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "homework_items": {
+      "type": "array",
+      "description": "mode=parent 分科作业清单",
+      "items": {
+        "type": "object",
+        "required": ["subject", "task", "due", "evidence_ids"],
+        "properties": {
+          "subject": { "type": "string" },
+          "task": { "type": "string" },
+          "due": { "type": "string" },
+          "speaker": { "type": "string" },
+          "note": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "notices": {
+      "type": "array",
+      "description": "mode=parent 班级通知、物品准备与接龙",
+      "items": {
+        "type": "object",
+        "required": ["category", "title", "detail", "evidence_ids"],
+        "properties": {
+          "category": { "type": "string" },
+          "title": { "type": "string" },
+          "detail": { "type": "string" },
+          "deadline": { "type": "string" },
+          "speaker": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "action_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["task", "evidence_ids"],
+        "properties": {
+          "owner": { "type": "string" },
+          "priority": { "type": "string" },
+          "task": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "title", "evidence_ids"],
+        "properties": {
+          "category": { "type": "string" },
+          "title": { "type": "string" },
+          "url": { "type": "string" },
+          "note": { "type": "string" },
+          "sender": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    }
+  }
+}
