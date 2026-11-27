@@ -73,6 +73,40 @@ def cmd_export(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_package_audit(_args: argparse.Namespace) -> int:
+    import re
+    files = [
+        f for f in sorted(SKILL_DIR.rglob("*"))
+        if f.is_file() and "__pycache__" not in f.parts and f.suffix not in (".pyc", ".pyo")
+    ]
+    rel_set = {f.relative_to(SKILL_DIR).as_posix() for f in files}
+    max_depth = max(len(f.relative_to(SKILL_DIR).parts) for f in files)
+    total_bytes = sum(f.stat().st_size for f in files)
+    missing_refs: list[str] = []
+    for md_file in files:
+        if md_file.suffix.lower() != ".md":
+            continue
+        txt = md_file.read_text(encoding="utf-8")
+        for m in re.finditer(r"`([^`\n]+)`", txt):
+            tok = m.group(1).strip()
+            if tok.startswith(("<", "{skill_dir}/", "http://", "https://", "--", "#")):
+                continue
+            if re.match(r"^[A-Za-z0-9_./-]+\.(py|js|mjs|json|jsonl|html|md|svg|zip|txt)$", tok):
+                clean = tok.lstrip("./")
+                if clean not in rel_set and not clean.startswith("Three.js"):
+                    missing_refs.append(f"{md_file.relative_to(SKILL_DIR).as_posix()}: {tok}")
+    passed = max_depth <= 2 and total_bytes < 3 * 1024 * 1024 and not missing_refs
+    report = {
+        "passed": passed,
+        "file_count": len(files),
+        "max_depth": max_depth,
+        "total_bytes": total_bytes,
+        "missing_bundled_refs": missing_refs,
+    }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if passed else 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="chatdigest.py", description="微信群聊万条整理与核验 v2.0（零依赖纯标准库）")
     sub = p.add_subparsers(dest="command", required=True)
@@ -102,6 +136,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp.add_argument("--out", required=True, help="交付成品输出目录")
     p_exp.add_argument("--portable", action="store_true", default=True, help="导出单文件离线 HTML 审阅台（默认开启）")
     p_exp.set_defaults(func=cmd_export)
+
+    p_aud = sub.add_parser("package-audit", help="发布前静态自检：目录层级、体积上限与文档内置文件引用完整性")
+    p_aud.set_defaults(func=cmd_package_audit)
 
     return p
 
